@@ -1,4 +1,5 @@
-use rusqlite::{Connection, Result as SqlResult};
+use crate::migrations::{self, MigrateError, VaultStatus};
+use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::sync::Mutex;
@@ -164,88 +165,22 @@ pub fn check_max_chars(field: &str, value: &str, max: usize) -> Result<(), Strin
     Ok(())
 }
 
-/// `CREATE TABLE IF NOT EXISTS` leaves an already-created table untouched, so a
-/// vault written by an earlier build keeps the schema it has. The Rust-side check
-/// is what protects those; these only apply to tables created from here on.
+/// Opens the vault and registers it, or refuses to.
 ///
-/// The whole schema, kept out of `init_db` so the constraints can be tested
-/// against an in-memory database instead of only against a real vault on disk.
+/// Everything about the schema — whether the file can be brought to the version this
+/// build expects, and what to do when it cannot — belongs to [`migrations`]. This is
+/// only the part that needs an `AppHandle`, which is the part that cannot be tested
+/// against an in-memory database.
 ///
-/// The three numbers the blob columns are pinned to are not preferences, they are
-/// facts about the crypto module: a 16 byte `crypto::generate_salt`, a 12 byte
-/// `crypto::generate_nonce`, and a 32 byte DEK plus the 16 byte AES-GCM tag.
-/// `crypto::tests` asserts the same facts from the other side, so neither drifts
-/// alone. The rows themselves are rejected by `crypto::stored_nonce` before any of
-/// this matters — these constraints exist so a malformed row cannot be written at
-/// all, and so the shape is documented next to the data.
-///
-pub(crate) const SCHEMA: &str = "
-        CREATE TABLE IF NOT EXISTS settings (
-            key TEXT PRIMARY KEY,
-            value TEXT NOT NULL
-        );
+/// A refused vault is an error here rather than a state the app runs in, so the
+/// refusal is loud and the file is left exactly as it was found. The caller turns the
+/// error into a message the log keeps.
+pub fn init_db(app: &AppHandle) -> Result<(), MigrateError> {
+    let (conn, status) = migrations::open(&db_path(app))?;
 
-        CREATE TABLE IF NOT EXISTS master_password (
-            id INTEGER PRIMARY KEY CHECK (id = 1),
-            salt BLOB NOT NULL CHECK (length(salt) = 16),
-            -- The DEK is 32 bytes and AES-GCM appends a 16 byte tag.
-            wrapped_dek BLOB NOT NULL CHECK (length(wrapped_dek) = 48),
-            dek_nonce BLOB NOT NULL CHECK (length(dek_nonce) = 12)
-        );
-
-        CREATE TABLE IF NOT EXISTS categories (
-            id TEXT PRIMARY KEY,
-            -- Metadata is capped in characters, matching the `chars()` counts in
-            -- `check_max_chars`. Upper bound only: a vault from an earlier build may
-            -- hold an empty name, and a lower bound would make that row un-editable.
-            name TEXT NOT NULL CHECK (length(name) <= 64),
-            icon TEXT CHECK (icon IS NULL OR length(icon) <= 16),
-            color TEXT,
-            -- The colour is interpolated into a CSS property, so only a hex triple.
-            CHECK (color IS NULL OR color GLOB '#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]')
-        );
-
-        CREATE TABLE IF NOT EXISTS passwords (
-            id TEXT PRIMARY KEY,
-            username TEXT NOT NULL CHECK (length(username) <= 128),
-            -- Deliberately uncapped: there is no documented maximum password length,
-            -- so picking one would be a product decision rather than a fix. See the
-            -- `notes.encrypted_content` constraint for how the bounded half works.
-            encrypted_password BLOB NOT NULL,
-            nonce BLOB NOT NULL CHECK (length(nonce) = 12),
-            url TEXT NOT NULL CHECK (length(url) <= 2048),
-            category_id TEXT,
-            created_at TEXT NOT NULL,
-            updated_at TEXT NOT NULL,
-            FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
-        );
-
-        CREATE TABLE IF NOT EXISTS notes (
-            id TEXT PRIMARY KEY,
-            title TEXT NOT NULL CHECK (length(title) <= 64),
-            encrypted_content BLOB NOT NULL,
-            nonce BLOB NOT NULL CHECK (length(nonce) = 12),
-            color TEXT,
-            category_id TEXT,
-            created_at TEXT NOT NULL,
-            updated_at TEXT NOT NULL,
-            FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
-            -- The body is capped at 256 characters. The column holds ciphertext, so
-            -- the constraint can only bound the worst case in bytes: 256 * 4 UTF-8
-            -- bytes plus the 16-byte AES-GCM tag, and at least 1 byte plus the tag.
-            CHECK (length(encrypted_content) BETWEEN 17 AND 1040),
-            -- The colour is interpolated into a CSS property, so only a hex triple.
-            CHECK (color IS NULL OR color GLOB '#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]')
-        );
-
-        INSERT OR IGNORE INTO settings (key, value) VALUES ('theme', 'dark');
-        ";
-
-pub fn init_db(app: &AppHandle) -> SqlResult<()> {
-    let path = db_path(app);
-    let conn = Connection::open(&path)?;
-
-    conn.execute_batch(SCHEMA)?;
+    if status != VaultStatus::Current {
+        return Err(MigrateError::Unsupported(status));
+    }
 
     app.manage(DbConn(Mutex::new(conn)));
     app.manage(Session::new());
@@ -264,10 +199,15 @@ pub fn unix_timestamp() -> String {
 mod tests {
     use super::*;
     use crate::crypto;
+    use rusqlite::Result as SqlResult;
 
+    /// A database at the version this build expects, built by running the migrations
+    /// rather than by pasting the schema in. The distinction matters: a fixture built
+    /// from a copy of the schema keeps passing after the migrations stop producing
+    /// that schema, which is the one drift these tests exist to catch.
     fn in_memory() -> Connection {
         let conn = Connection::open_in_memory().unwrap();
-        conn.execute_batch(SCHEMA).unwrap();
+        migrations::apply_all(&conn).unwrap();
         conn
     }
 
@@ -345,11 +285,11 @@ mod tests {
         insert_master(&conn, &salt, &wrapped, &nonce).expect("the shapes setup writes must fit");
     }
 
-    /// The metadata bounds exist twice: as the `CHECK` clauses in `SCHEMA` and as
-    /// the constants `check_max_chars` is called with. SQLite's `length()` on TEXT
-    /// counts code points and the Rust side counts `chars()`, so the two agree —
-    /// but only for as long as the numbers are the same, and nothing at compile
-    /// time holds them together. This is where they are held together.
+    /// The metadata bounds exist twice: as the `CHECK` clauses the migrations apply
+    /// and as the constants `check_max_chars` is called with. SQLite's `length()` on
+    /// TEXT counts code points and the Rust side counts `chars()`, so the two agree —
+    /// but only for as long as the numbers are the same, and nothing at compile time
+    /// holds them together. This is where they are held together.
     #[test]
     fn the_metadata_bounds_are_the_ones_the_commands_check_with() {
         // (column, constant, an INSERT that puts the value under test in ?2)

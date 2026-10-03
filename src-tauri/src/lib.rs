@@ -3,6 +3,7 @@ mod commands;
 mod crypto;
 mod db;
 mod logging;
+mod migrations;
 mod startup;
 
 use db::init_db;

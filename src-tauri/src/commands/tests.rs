@@ -21,8 +21,9 @@ use super::*;
 use crate::crypto;
 use crate::db::{
     DbConn, Session, CATEGORY_ICON_MAX_CHARS, CATEGORY_NAME_MAX_CHARS, NOTE_CONTENT_MAX_CHARS,
-    NOTE_TITLE_MAX_CHARS, SCHEMA, URL_MAX_CHARS, USERNAME_MAX_CHARS,
+    NOTE_TITLE_MAX_CHARS, URL_MAX_CHARS, USERNAME_MAX_CHARS,
 };
+use crate::migrations;
 use rusqlite::Connection;
 use std::sync::Mutex;
 use tauri::test::{mock_builder, mock_context, noop_assets, MockRuntime};
@@ -38,9 +39,13 @@ const DEK: [u8; 32] = [7u8; 32];
 
 /// An app backed by an empty in-memory vault and a locked session, which is the
 /// state in which no vault command is allowed to do anything.
+///
+/// The database is built by running the migrations rather than by pasting the
+/// schema in, so this fixture is the shape a real vault has rather than a
+/// second opinion about it.
 fn locked() -> App<MockRuntime> {
     let conn = Connection::open_in_memory().unwrap();
-    conn.execute_batch(SCHEMA).unwrap();
+    migrations::apply_all(&conn).unwrap();
 
     mock_builder()
         .manage(DbConn(Mutex::new(conn)))
@@ -583,7 +588,7 @@ async fn a_vault_whose_password_is_now_too_short_still_unlocks() {
         .unwrap()
         .execute(
             "INSERT INTO master_password (id, salt, wrapped_dek, dek_nonce) \
-             VALUES (1, ?1, ?2, ?3)",
+            VALUES (1, ?1, ?2, ?3)",
             rusqlite::params![salt, wrapped_dek, dek_nonce],
         )
         .unwrap();
@@ -615,7 +620,7 @@ async fn an_owner_of_a_short_password_can_rotate_onto_a_longer_one() {
         .unwrap()
         .execute(
             "INSERT INTO master_password (id, salt, wrapped_dek, dek_nonce) \
-             VALUES (1, ?1, ?2, ?3)",
+            VALUES (1, ?1, ?2, ?3)",
             rusqlite::params![salt, wrapped_dek, dek_nonce],
         )
         .unwrap();
