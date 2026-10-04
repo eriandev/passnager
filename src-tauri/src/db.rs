@@ -2,9 +2,9 @@ use crate::migrations::{self, MigrateError, VaultStatus};
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 use std::fs;
+use std::path::Path;
 use std::sync::Mutex;
-use tauri::AppHandle;
-use tauri::Manager;
+use tauri::{AppHandle, Manager, Runtime};
 use zeroize::Zeroizing;
 
 pub struct DbConn(pub Mutex<Connection>);
@@ -112,7 +112,7 @@ pub struct MasterPasswordInfo {
 /// Panics when the OS will not name a config dir: with nowhere to put a
 /// vault there is no app to run, and a panic in `setup` is a louder and more
 /// honest outcome than a vault that silently appears somewhere else.
-pub fn config_dir(app: &AppHandle) -> std::path::PathBuf {
+pub fn config_dir<R: Runtime>(app: &AppHandle<R>) -> std::path::PathBuf {
     let dir = app
         .path()
         .app_config_dir()
@@ -121,7 +121,7 @@ pub fn config_dir(app: &AppHandle) -> std::path::PathBuf {
     dir
 }
 
-pub fn db_path(app: &AppHandle) -> std::path::PathBuf {
+pub fn db_path<R: Runtime>(app: &AppHandle<R>) -> std::path::PathBuf {
     config_dir(app).join("passnager.db")
 }
 
@@ -165,26 +165,46 @@ pub fn check_max_chars(field: &str, value: &str, max: usize) -> Result<(), Strin
     Ok(())
 }
 
-/// Opens the vault and registers it, or refuses to.
+/// Opens the vault, registers what it found, and returns the verdict.
 ///
-/// Everything about the schema — whether the file can be brought to the version this
-/// build expects, and what to do when it cannot — belongs to [`migrations`]. This is
-/// only the part that needs an `AppHandle`, which is the part that cannot be tested
-/// against an in-memory database.
+/// The verdict is managed rather than returned only, because the frontend needs to
+/// ask for it after the fact: by the time the webview is up, `setup` is long over,
+/// and the one question it must be able to answer is whether this build could open
+/// the vault at all. `VaultStatus` carries no connection and cannot fail, so it is
+/// available in every state including the ones where nothing else is.
 ///
-/// A refused vault is an error here rather than a state the app runs in, so the
-/// refusal is loud and the file is left exactly as it was found. The caller turns the
-/// error into a message the log keeps.
-pub fn init_db(app: &AppHandle) -> Result<(), MigrateError> {
-    let (conn, status) = migrations::open(&db_path(app))?;
+/// The connection and the session are registered only for a vault that is usable.
+/// Leaving them unmanaged otherwise is what makes a refused vault unreachable: a
+/// command that asks for `DbConn` finds no state and fails, rather than running
+/// against a file this build has already said it cannot read. That is the safe
+/// direction to fail in — an unregistered state is loud to the code and silent to
+/// the user, and the user is told why by the status instead.
+///
+/// Generic over the runtime so a test can stand an app up on the mock one and drive
+/// this against a real file, rather than against whatever config directory a test
+/// app resolves to.
+pub fn init_db<R: Runtime>(app: &AppHandle<R>) -> Result<VaultStatus, MigrateError> {
+    register(app, &db_path(app))
+}
 
-    if status != VaultStatus::Current {
-        return Err(MigrateError::Unsupported(status));
+/// The same, against a path given rather than resolved.
+///
+/// Split out because the decision this makes — which state the app ends up with — has
+/// to be testable against a file, and a test cannot hand `init_db` an `AppHandle`
+/// whose config directory it knows in advance. It resolves to whatever the mock runtime
+/// says, which on Linux is a real path under the user's home that the test would then
+/// have to clean up and could collide on.
+fn register<R: Runtime>(app: &AppHandle<R>, path: &Path) -> Result<VaultStatus, MigrateError> {
+    let (conn, status) = migrations::open(path)?;
+
+    app.manage(status.clone());
+
+    if status == VaultStatus::Current {
+        app.manage(DbConn(Mutex::new(conn)));
+        app.manage(Session::new());
     }
 
-    app.manage(DbConn(Mutex::new(conn)));
-    app.manage(Session::new());
-    Ok(())
+    Ok(status)
 }
 
 pub fn unix_timestamp() -> String {
@@ -200,6 +220,9 @@ mod tests {
     use super::*;
     use crate::crypto;
     use rusqlite::Result as SqlResult;
+    use std::path::PathBuf;
+    use tauri::test::{mock_builder, mock_context, noop_assets, MockRuntime};
+    use tauri::App;
 
     /// A database at the version this build expects, built by running the migrations
     /// rather than by pasting the schema in. The distinction matters: a fixture built
@@ -283,6 +306,148 @@ mod tests {
         let wrapped = vec![0u8; 32 + TAG_LEN];
         let nonce = vec![0u8; 12];
         insert_master(&conn, &salt, &wrapped, &nonce).expect("the shapes setup writes must fit");
+    }
+
+    /// Startup decides what the app has to work with, so it is tested the way the app
+    /// does it: against a real file, on a real app, and through the same function
+    /// `init_db` calls.
+    ///
+    /// A path in the system temp directory rather than an in-memory database because
+    /// what is being decided is about a file: an in-memory database has no header to
+    /// read a version out of, and the header is the part being decided on.
+    fn fresh_path() -> PathBuf {
+        std::env::temp_dir().join(format!("passnager-{}.db", uuid::Uuid::new_v4()))
+    }
+
+    /// A path standing in for a vault written before this app had a schema version:
+    /// real tables, no version recorded.
+    fn unversioned_path() -> PathBuf {
+        let path = fresh_path();
+        migrations::unversioned_file(&path);
+        path
+    }
+
+    /// A path standing in for a vault a newer build wrote.
+    fn future_path() -> PathBuf {
+        let path = fresh_path();
+        let conn = Connection::open(&path).unwrap();
+        migrations::apply_all(&conn).unwrap();
+        conn.pragma_update(None, "user_version", migrations::latest() + 1)
+            .unwrap();
+        path
+    }
+
+    /// An app put through startup with the vault at `path`, holding both of the answers
+    /// it produced: the one `register` returned, and the one a frontend reads after.
+    struct Started {
+        path: PathBuf,
+        app: App<MockRuntime>,
+        returned: VaultStatus,
+    }
+
+    impl Started {
+        fn on(path: PathBuf) -> Self {
+            let app = mock_builder()
+                .build(mock_context(noop_assets()))
+                .expect("a mock app has no reason to fail to build");
+            let returned =
+                register(app.handle(), &path).expect("refusing a vault is not a failure");
+            Self {
+                path,
+                app,
+                returned,
+            }
+        }
+
+        /// The verdict as a frontend would get it, through managed state. The
+        /// connection is read with `try_state` because "is this registered" is the
+        /// question being asked, and that is how Tauri answers it.
+        fn managed(&self) -> VaultStatus {
+            self.app.state::<VaultStatus>().inner().clone()
+        }
+
+        fn has_connection(&self) -> bool {
+            self.app.try_state::<DbConn>().is_some()
+        }
+
+        fn has_session(&self) -> bool {
+            self.app.try_state::<Session>().is_some()
+        }
+    }
+
+    impl Drop for Started {
+        fn drop(&mut self) {
+            let _ = fs::remove_file(&self.path);
+        }
+    }
+
+    #[test]
+    fn a_vault_this_build_reads_gets_a_connection_and_a_session() {
+        let vault = Started::on(fresh_path());
+
+        assert_eq!(vault.returned, VaultStatus::Current);
+        assert!(vault.has_connection());
+        assert!(vault.has_session());
+    }
+
+    /// The load-bearing one. A refused vault that still had a connection would be a
+    /// worse bug than the refusal itself: the commands would run against a file this
+    /// build has already said it cannot read, and the only thing telling the user so
+    /// would be a screen the frontend has not been told to show.
+    #[test]
+    fn a_vault_that_needs_migrating_is_reported_without_a_connection() {
+        let path = unversioned_path();
+        let vault = Started::on(path.clone());
+
+        assert_eq!(
+            vault.returned,
+            VaultStatus::NeedsMigration { path: path.clone() }
+        );
+        assert!(!vault.has_connection());
+        assert!(!vault.has_session());
+    }
+
+    #[test]
+    fn a_vault_from_the_future_is_reported_without_a_connection() {
+        let path = future_path();
+        let version = migrations::latest() + 1;
+        let vault = Started::on(path.clone());
+
+        assert_eq!(
+            vault.returned,
+            VaultStatus::FromTheFuture {
+                path: path.clone(),
+                version
+            }
+        );
+        assert!(!vault.has_connection());
+        assert!(!vault.has_session());
+    }
+
+    /// The verdict is managed rather than only returned because the frontend asks for
+    /// it long after `setup` has returned. This is what stops it being a value passed
+    /// once and then dropped.
+    #[test]
+    fn the_verdict_reads_back_the_same_in_every_state() {
+        for vault in [
+            Started::on(fresh_path()),
+            Started::on(unversioned_path()),
+            Started::on(future_path()),
+        ] {
+            assert_eq!(vault.managed(), vault.returned);
+        }
+    }
+
+    /// A refused vault is reported, not repaired. The migrations cover the file not being
+    /// touched; this covers startup not being the thing that touches it. Asserted
+    /// before `Started` goes out of scope, because dropping it removes the file.
+    #[test]
+    fn a_refused_vault_is_not_copied_over() {
+        let path = unversioned_path();
+        let _vault = Started::on(path.clone());
+
+        assert!(path.exists());
+        assert!(!migrations::backup_path(&path).exists());
     }
 
     /// The metadata bounds exist twice: as the `CHECK` clauses the migrations apply

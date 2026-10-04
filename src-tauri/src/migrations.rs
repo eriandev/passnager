@@ -25,6 +25,7 @@
 //! forward, one version at a time, each in its own transaction.
 
 use rusqlite::Connection;
+use serde::Serialize;
 use std::fmt;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -126,7 +127,14 @@ pub fn latest() -> i64 {
 /// two together here would lose the difference between "there is no vault" and "this
 /// database cannot be read" — a distinction this codebase has already had to
 /// rediscover the hard way twice.
-#[derive(Debug, Clone, PartialEq, Eq)]
+///
+/// Serialized as it is because this is the payload the frontend routes on, and it is
+/// the one place the shape of that payload is decided. Tagged rather than a bare
+/// string so that a refusal can carry the vault it is about: the file path is what a
+/// person needs in front of them, and the version is what says whether the answer is
+/// "update the app" or "this vault predates migrations".
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "state", rename_all = "camelCase")]
 pub enum VaultStatus {
     /// The schema is the one this build expects. Whether a master password is set is
     /// a separate question with its own command.
@@ -138,16 +146,45 @@ pub enum VaultStatus {
     FromTheFuture { path: PathBuf, version: i64 },
 }
 
+impl VaultStatus {
+    /// One line about the vault, for the log at startup.
+    ///
+    /// Separate from the [`fmt::Display`] on [`MigrateError`] on purpose. That one is
+    /// for a person being told the app cannot run, and it reads like an explanation.
+    /// This one goes to a file nobody reads on purpose, so it leads with what was
+    /// found rather than with what went wrong. The version is in both: when someone
+    /// does go looking at the log it is usually to answer "which schema did this run
+    /// against", and that should not require reading to the end of the line.
+    pub fn summary(&self) -> String {
+        match self {
+            VaultStatus::Current => format!(
+                "schema {latest}, the one this build expects",
+                latest = latest()
+            ),
+            VaultStatus::NeedsMigration { path } => {
+                format!("unversioned schema, needs migration, at {}", path.display())
+            }
+            VaultStatus::FromTheFuture { path, version } => format!(
+                "schema {version}, newer than the {latest} this build expects, at {}",
+                path.display(),
+                latest = latest()
+            ),
+        }
+    }
+}
+
 /// Everything that can go wrong between opening the file and being able to use it.
 ///
-/// The refusal cases are errors of this kind rather than a variant of `SqlResult` on
-/// purpose: they are not a failure to read the file, they are a decision about it,
-/// and the caller has to be able to say which one happened.
+/// Only the things that went wrong, which after this commit is narrower than it looks:
+/// a vault this build cannot read is no longer an error here. It is a [`VaultStatus`],
+/// returned alongside the connection, because refusing to open a vault is something
+/// the app now runs *in* rather than something it fails to start with. What is left is
+/// the file being unreadable or unwritable, which is a failure of the medium and not a
+/// decision about the schema.
 #[derive(Debug)]
 pub enum MigrateError {
     Sql(rusqlite::Error),
     Backup { source: std::io::Error },
-    Unsupported(VaultStatus),
 }
 
 impl fmt::Display for MigrateError {
@@ -158,22 +195,6 @@ impl fmt::Display for MigrateError {
                 f,
                 "the vault could not be copied before changing it, so it was left alone: {source}"
             ),
-            Self::Unsupported(VaultStatus::NeedsMigration { path }) => write!(
-                f,
-                "{} was written by a version of Passnager that predates schema versioning, \
-                so this build cannot know what shape it is and will not change it",
-                path.display()
-            ),
-            Self::Unsupported(VaultStatus::FromTheFuture { version, .. }) => write!(
-                f,
-                "this vault is at schema version {version}, which is newer than the version {} \
-                this build understands",
-                latest()
-            ),
-            // The only other state is `Current`, which is not a reason to refuse.
-            Self::Unsupported(VaultStatus::Current) => {
-                write!(f, "the vault is already at the schema this build expects")
-            }
         }
     }
 }
@@ -183,7 +204,6 @@ impl std::error::Error for MigrateError {
         match self {
             Self::Sql(error) => Some(error),
             Self::Backup { source } => Some(source),
-            Self::Unsupported(_) => None,
         }
     }
 }
@@ -339,18 +359,14 @@ pub fn backup_path(path: &Path) -> PathBuf {
     path.with_file_name(name)
 }
 
+/// The schema as v0.1.0 wrote it, which is the shape every unversioned vault has.
+///
+/// Kept verbatim rather than approximated because what it has to reproduce is a file
+/// that really existed. `notes` is the column that gives it away: this build reads
+/// and writes `encrypted_content` and `nonce`, and this table has neither — it holds
+/// `content` in the clear instead.
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// The schema as v0.1.0 wrote it, which is the shape every unversioned vault has.
-    ///
-    /// It is kept verbatim rather than approximated because the point of the legacy
-    /// tests is that this build refuses a file it cannot reason about, and that only
-    /// means something if the fixture is a file that really existed. `notes` is the
-    /// column that proves it: this build reads and writes `encrypted_content` and
-    /// `nonce`, and this table has neither — it holds `content` in the clear instead.
-    const UNVERSIONED: &str = "
+const UNVERSIONED: &str = "
         CREATE TABLE IF NOT EXISTS settings (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
@@ -395,6 +411,22 @@ mod tests {
         INSERT OR IGNORE INTO settings (key, value) VALUES ('theme', 'dark');
         ";
 
+/// Writes a vault at `path` that looks like one written before this app had a
+/// schema version.
+///
+/// Shared rather than written per test module so that every test standing in for an
+/// unversioned vault is standing in for the same file.
+#[cfg(test)]
+pub fn unversioned_file(path: &Path) {
+    let conn = Connection::open(path).expect("the fixture file has to be openable");
+    conn.execute_batch(UNVERSIONED)
+        .expect("the v0.1.0 schema has to be valid SQL");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
     /// A real file, because what is being decided here is what happens to one. An
     /// in-memory database has no header to read the version back from, and the header
     /// is the part that matters.
@@ -411,8 +443,7 @@ mod tests {
         /// A vault as v0.1.0 left it: real tables, no version recorded.
         fn unversioned() -> Self {
             let vault = Self::new();
-            let conn = Connection::open(&vault.path).unwrap();
-            conn.execute_batch(UNVERSIONED).unwrap();
+            unversioned_file(&vault.path);
             vault
         }
 

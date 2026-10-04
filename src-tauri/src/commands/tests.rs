@@ -12,10 +12,12 @@
 //! the `invoke_handler` in `lib.rs` one for one, and a reader has to be able to
 //! check that by eye.
 //!
-//! The last section is the one exception: it is not about the session gate but
-//! about the master password policy, which for the same reason — the IPC is
-//! reachable from any script that ends up in the webview — has to hold even when
-//! the frontend never gets to check it.
+//! Two sections are exceptions, and neither is about the session gate. The master
+//! password policy has to hold even when the frontend never gets to check it, for the
+//! reason above. `vault_status` is here for the opposite reason: it is the one command
+//! that has to answer when there is no connection to be had, so testing it needs an
+//! app with no `DbConn` — the state every other command in this file cannot be
+//! tested in, and the one the frontend most needs an answer from.
 
 use super::*;
 use crate::crypto;
@@ -23,8 +25,9 @@ use crate::db::{
     DbConn, Session, CATEGORY_ICON_MAX_CHARS, CATEGORY_NAME_MAX_CHARS, NOTE_CONTENT_MAX_CHARS,
     NOTE_TITLE_MAX_CHARS, URL_MAX_CHARS, USERNAME_MAX_CHARS,
 };
-use crate::migrations;
+use crate::migrations::{self, VaultStatus};
 use rusqlite::Connection;
+use std::path::PathBuf;
 use std::sync::Mutex;
 use tauri::test::{mock_builder, mock_context, noop_assets, MockRuntime};
 use tauri::{App, Manager};
@@ -397,6 +400,87 @@ async fn the_vault_works_again_once_unlocked() {
     )
     .await
     .expect("unlocked metadata-only update should work");
+}
+
+// --- the vault status ---------------------------------------------------------
+
+/// An app whose vault is in `status` and which has nothing else to offer.
+///
+/// No `DbConn` on purpose. That is the only way to reproduce the two states where
+/// startup refused the vault, and it is the state the frontend has to be able to ask
+/// a question in: every other command in this file would fail here, which is exactly
+/// why this one exists.
+fn refused(status: VaultStatus) -> App<MockRuntime> {
+    mock_builder()
+        .manage(status)
+        .build(mock_context(noop_assets()))
+        .unwrap()
+}
+
+#[test]
+fn vault_status_answers_in_a_state_with_no_connection() {
+    let path = PathBuf::from("/home/someone/.config/passnager/passnager.db");
+    let app = refused(VaultStatus::NeedsMigration { path: path.clone() });
+
+    assert_eq!(
+        vault::vault_status(app.state()),
+        VaultStatus::NeedsMigration { path }
+    );
+}
+
+#[test]
+fn vault_status_reports_each_state_verbatim() {
+    let path = PathBuf::from("/vaults/passnager.db");
+    let statuses = [
+        VaultStatus::Current,
+        VaultStatus::NeedsMigration { path: path.clone() },
+        VaultStatus::FromTheFuture {
+            path: path.clone(),
+            version: migrations::latest() + 1,
+        },
+    ];
+
+    for status in statuses {
+        let app = refused(status.clone());
+        assert_eq!(vault::vault_status(app.state()), status);
+    }
+}
+
+/// The payload, pinned as JSON.
+///
+/// This is the one place the wire format is decided, and the consumer is the
+/// frontend router, so a rename here is not a Rust change — it is a frontend that
+/// stops recognising the state it is supposed to be routing, with nothing failing on
+/// either side. Hence the shape as JSON rather than a round trip through the type: a
+/// round trip would pass no matter what the fields were called.
+#[test]
+fn vault_status_serializes_to_the_shape_the_frontend_routes_on() {
+    let path = PathBuf::from("/vaults/passnager.db");
+    let cases = [
+        (
+            VaultStatus::Current,
+            serde_json::json!({ "state": "current" }),
+        ),
+        (
+            VaultStatus::NeedsMigration { path: path.clone() },
+            serde_json::json!({ "state": "needsMigration", "path": "/vaults/passnager.db" }),
+        ),
+        (
+            VaultStatus::FromTheFuture {
+                path: path.clone(),
+                version: 7,
+            },
+            serde_json::json!({
+                "state": "fromTheFuture",
+                "path": "/vaults/passnager.db",
+                "version": 7
+            }),
+        ),
+    ];
+
+    for (status, expected) in cases {
+        assert_eq!(serde_json::to_value(&status).unwrap(), expected);
+    }
 }
 
 // --- the master password policy ----------------------------------------------

@@ -7,6 +7,7 @@ mod migrations;
 mod startup;
 
 use db::init_db;
+use logging::log_info;
 use startup::StartupError;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -19,19 +20,29 @@ pub fn run() {
             // failure that still gets written down.
             startup::init_logging(handle);
 
-            // Propagated on purpose. `DbConn` and `Session` are registered at the
-            // end of `init_db`, so carrying on after a failure would leave them
-            // unmanaged: every command would then return a `State` error that the
-            // frontend swallows, and the app would open looking like a fresh
-            // install with a "Failed to configure master password" wall. Aborting
-            // keeps one invariant: the app never runs against a vault it has not
-            // finished opening.
-            if let Err(error) = init_db(handle) {
-                let message = error.to_string();
-                startup::log_startup_failure(handle, &message);
-                return Err(Box::new(StartupError(message)) as Box<dyn std::error::Error>);
+            // A vault this build cannot open is not a failed launch, it is a state the
+            // frontend has to be told about: `vault_status` answers in every case, and
+            // the commands that need a connection are not registered at all when there
+            // is nothing to connect to.
+            //
+            // Only an error from opening the file itself propagates. `DbConn` and
+            // `Session` are registered at the end of `init_db`, so carrying on past
+            // one of those would leave them unmanaged: every command would then return
+            // a `State` error that the frontend swallows, and the app would open
+            // looking like a fresh install with a "Failed to configure master password"
+            // wall. Aborting keeps one invariant: the app never runs against a vault
+            // it has not finished opening.
+            match init_db(handle) {
+                Ok(status) => {
+                    log_info!("vault at {}", status.summary());
+                    Ok(())
+                }
+                Err(error) => {
+                    let message = error.to_string();
+                    startup::log_startup_failure(handle, &message);
+                    Err(Box::new(StartupError(message)) as Box<dyn std::error::Error>)
+                }
             }
-            Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             commands::clipboard::copy_to_clipboard,
@@ -56,6 +67,7 @@ pub fn run() {
             commands::notes::decrypt_note_by_id,
             commands::settings::get_app_name,
             commands::settings::get_app_version,
+            commands::vault::vault_status,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
