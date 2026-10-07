@@ -12,7 +12,13 @@
   }
 
   $effect(() => {
+    if (auth.vaultRefused) {
+      navigate.goto('/unsupported')
+      return
+    }
+
     if (auth.isConfigured === null) return
+
     if (!auth.isConfigured) {
       navigate.goto('/setup')
     } else if (!auth.isUnlocked) {

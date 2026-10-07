@@ -2,10 +2,15 @@ import { invoke } from '@tauri-apps/api/core'
 import { useCategories } from '$lib/category.svelte'
 import { usePasswords } from '$lib/password.svelte'
 import { useNotes } from '$lib/note.svelte'
+import type { VaultStatus } from '$lib/types'
 
 let initialized = false
 let isUnlocked = $state(false)
 let isConfigured: boolean | null = $state(null)
+// What the backend made of the vault file at startup. `null` until it has been
+// asked, which is different from `current`: the first means "not known yet" and the
+// second means "known to be fine".
+let vaultStatus: VaultStatus | null = $state(null)
 // Set when the check could not be completed. Kept apart from `isConfigured` so a
 // failure never turns into a claim: `is_master_configured` used to answer `false`
 // on any database error, which is indistinguishable from a first run, so a vault
@@ -28,6 +33,25 @@ function scheduleRetry() {
 
 async function doCheckConfigured() {
   try {
+    // Asked first, and before anything that needs a connection, because in a refused
+    // state nothing else answers. Those commands look for state the backend did not
+    // register — there is no connection to a vault this build will not open — so
+    // asking them first means retrying a question that can never be answered, and
+    // the retry loop is what a user is left looking at.
+    const status: VaultStatus = await invoke('vault_status')
+    vaultStatus = status
+
+    if (status.state !== 'current') {
+      // The answer comes from the file, and the file does not change while the app is
+      // running, so there is nothing here a retry could resolve: the way out is a
+      // different build, not another attempt. `isConfigured` stays `null` on purpose —
+      // the question was never asked, and callers must not read that as an answer.
+      isConfigured = null
+      configuredError = null
+      initialized = true
+      return
+    }
+
     const configured: boolean = await invoke('is_master_configured')
     isConfigured = configured
     configuredError = null
@@ -104,6 +128,16 @@ export function useAuth() {
     // Surfaced so a caller can tell a vault that could not be read from a vault that does not exist.
     get configuredError() {
       return configuredError
+    },
+    get vaultStatus() {
+      return vaultStatus
+    },
+    // Whether the vault is known to be unusable. The one condition both layouts have
+    // to settle before routing on anything else, so it is stated once here instead of
+    // each of them re-deriving "not `null` and not `current`" and eventually getting
+    // it differently wrong.
+    get vaultRefused() {
+      return vaultStatus !== null && vaultStatus.state !== 'current'
     },
     get isUnlocked() {
       return isUnlocked

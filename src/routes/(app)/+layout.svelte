@@ -2,6 +2,7 @@
   import { page } from '$app/state'
   import type { RouteId } from '$app/types'
   import { useAuth } from '$lib/auth.svelte'
+  import Loading from '@/components/loading.svelte'
   import Sidebar from '@/components/sidebar.svelte'
   import { useNavigation } from '$lib/navigation.svelte'
   import CheckError from '@/components/check-error.svelte'
@@ -26,6 +27,15 @@
   }
 
   $effect(() => {
+    // A refused vault first, because nothing below it can be answered: `isConfigured`
+    // is `null` and stays `null`. Without this, arriving here by URL — which is
+    // possible in a single-page app — rendered nothing and left the user on a blank
+    // window with no route out of it.
+    if (auth.vaultRefused) {
+      navigate.goto('/unsupported')
+      return
+    }
+
     // `null` is "the check has not answered yet", and it is not the same as
     // `false`: `!null === true`, so reading it as unconfigured redirected to
     // `/setup` while the query was still in flight — and `/setup` has no way back
@@ -47,4 +57,14 @@
       {@render children()}
     </main>
   </div>
+{:else if !auth.vaultRefused}
+  <!--
+    Anything that is not an unlocked vault and not a failure to read it: the check
+    is still in flight, or it answered "not configured" and `/setup` is on its way.
+    Spinning is the honest thing to show for both. Rendering nothing instead left a
+    blank window on every slow answer.
+  -->
+  <main class="grid h-screen w-full place-items-center">
+    <Loading />
+  </main>
 {/if}

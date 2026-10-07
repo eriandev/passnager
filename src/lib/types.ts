@@ -1,3 +1,22 @@
+/**
+ * What the backend found when it opened the vault.
+ *
+ * Mirrors `VaultStatus` in `src-tauri/src/migrations.rs`, which is also where the
+ * JSON shape is pinned by a test — a rename on that side would not fail here, so the
+ * test there is what keeps the two in step.
+ *
+ * Tagged on `state` rather than a bare string so a refusal can carry the vault it is
+ * about: the path is what someone needs in front of them, and the version is what
+ * separates "this file is too old to read" from "this file is newer than the app".
+ * The two are not interchangeable advice — one means go back to an older build, the
+ * other means update this one — so the frontend branches on the variant rather than
+ * on a single error.
+ */
+export type VaultStatus =
+  | { state: 'current' }
+  | { state: 'needsMigration'; path: string }
+  | { state: 'fromTheFuture'; path: string; version: number }
+
 export interface EntryProps {
   id: string
   createdAt: string
