@@ -15,9 +15,9 @@
       action: () => copyNote(),
     },
     {
-      title: 'Edit',
+      title: 'Update',
       icon: PencilSimple,
-      action: () => onedit(entry),
+      action: () => onupdate(entry),
     },
     {
       icon: Trash,
@@ -26,7 +26,7 @@
     },
   ] as const
 
-  let { entry, onedit, ondelete, oncopy, categories }: CardNoteProps = $props()
+  let { entry, onupdate, ondelete, oncopy, categories }: CardNoteProps = $props()
 
   const category = $derived(categories.find((c) => c.id === entry.categoryId))
 

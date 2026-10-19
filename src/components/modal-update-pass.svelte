@@ -6,9 +6,9 @@
   import Select from '@/components/select.svelte'
   import { categoryLabel } from '$lib/category.svelte'
   import { URL_MAX_CHARS, USERNAME_MAX_CHARS } from '$lib/consts'
-  import type { ModalEditPasswordProps } from '@/components/types'
+  import type { ModalUpdatePasswordProps } from '@/components/types'
 
-  let { open = $bindable(false), entry = null, onupdate, categories }: ModalEditPasswordProps = $props()
+  let { open = $bindable(false), entry = null, onupdate, categories }: ModalUpdatePasswordProps = $props()
 
   let formUrl = $state('')
   let formError = $state('')
@@ -74,35 +74,35 @@
   }
 </script>
 
-<Modal bind:open title="Edit password">
+<Modal bind:open title="Update password">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
     <section class="flex flex-col gap-y-4 text-sm font-medium">
       <div class="grid gap-y-1">
-        <label for="edit-pass-username">Username</label>
-        <Input type="text" id="edit-pass-username" bind:value={formUsername} placeholder="user@example.com" />
+        <label for="update-pass-username">Username</label>
+        <Input type="text" id="update-pass-username" bind:value={formUsername} placeholder="user@example.com" />
       </div>
 
       <div class="grid gap-y-1">
-        <label for="edit-pass-password">New password (leave empty to keep current)</label>
+        <label for="update-pass-password">New password (leave empty to keep current)</label>
         <Input
           type="password"
-          id="edit-pass-password"
+          id="update-pass-password"
           bind:value={formPassword}
           placeholder="Leave empty to keep current"
         />
       </div>
 
       <div class="grid gap-y-1">
-        <label for="edit-pass-url">URL</label>
-        <Input type="url" id="edit-pass-url" bind:value={formUrl} placeholder="https://example.com/login" />
+        <label for="update-pass-url">URL</label>
+        <Input type="url" id="update-pass-url" bind:value={formUrl} placeholder="https://example.com/login" />
       </div>
 
       <div class="grid gap-y-1">
-        <label for="edit-pass-category">Category</label>
+        <label for="update-pass-category">Category</label>
         <Select
           items={categoryItems}
           value={formCategoryId}
-          id="edit-pass-category"
+          id="update-pass-category"
           placeholder="No category"
           onValueChange={(v) => (formCategoryId = v)}
         />

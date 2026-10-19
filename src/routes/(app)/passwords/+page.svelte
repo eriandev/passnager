@@ -8,10 +8,10 @@
   import Button from '@/components/button.svelte'
   import Select from '@/components/select.svelte'
   import { usePasswords } from '$lib/password.svelte'
-  import { categoryLabel, useCategories } from '$lib/category.svelte'
   import CardPassword from '@/components/card-password.svelte'
   import ModalAddPass from '@/components/modal-add-pass.svelte'
-  import ModalEditPass from '@/components/modal-edit-pass.svelte'
+  import ModalUpdatePass from '@/components/modal-update-pass.svelte'
+  import { categoryLabel, useCategories } from '$lib/category.svelte'
   import type { EntryPasswordProps } from '$lib/types'
 
   const auth = useAuth()
@@ -22,10 +22,10 @@
   let deleting = $state(false)
   let deleteTargetId = $state('')
   let showAddModal = $state(false)
-  let showEditModal = $state(false)
+  let showUpdateModal = $state(false)
   let showDeleteAlert = $state(false)
   let filterCategory = $state<string | null>(null)
-  let editingEntry = $state<EntryPasswordProps | null>(null)
+  let updatingEntry = $state<EntryPasswordProps | null>(null)
 
   const searchTerm = $derived(query.trim().toLocaleLowerCase())
   const categoryItems = $derived([
@@ -57,9 +57,9 @@
     showAddModal = true
   }
 
-  function openEdit(entry: EntryPasswordProps) {
-    editingEntry = entry
-    showEditModal = true
+  function openUpdate(entry: EntryPasswordProps) {
+    updatingEntry = entry
+    showUpdateModal = true
   }
 
   function confirmDelete(id: string) {
@@ -129,8 +129,8 @@
         {#each filtered as entry (entry.id)}
           <CardPassword
             {entry}
-            onedit={openEdit}
             oncopy={handleCopy}
+            onupdate={openUpdate}
             ondelete={confirmDelete}
             categories={categories.list}
           />
@@ -148,9 +148,9 @@
 </div>
 
 <ModalAddPass bind:open={showAddModal} onadd={passwords.add} categories={categories.list} />
-<ModalEditPass
-  bind:open={showEditModal}
-  entry={editingEntry}
+<ModalUpdatePass
+  bind:open={showUpdateModal}
+  entry={updatingEntry}
   onupdate={passwords.update}
   categories={categories.list}
 />

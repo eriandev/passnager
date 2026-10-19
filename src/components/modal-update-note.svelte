@@ -8,9 +8,9 @@
   import { categoryLabel } from '$lib/category.svelte'
   import ColorPicker from '@/components/color-picker.svelte'
   import { NOTE_CONTENT_MAX_CHARS, NOTE_DEFAULT_COLOR, NOTE_TITLE_MAX_CHARS } from '$lib/consts'
-  import type { ModalEditNoteProps } from '@/components/types'
+  import type { ModalUpdateNoteProps } from '@/components/types'
 
-  let { open = $bindable(false), entry = null, onupdate, categories }: ModalEditNoteProps = $props()
+  let { open = $bindable(false), entry = null, onupdate, categories }: ModalUpdateNoteProps = $props()
 
   let formTitle = $state('')
   let formError = $state('')
@@ -75,24 +75,24 @@
   }
 </script>
 
-<Modal bind:open title="Edit note">
+<Modal bind:open title="Update note">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
     <section class="flex flex-col gap-y-4 text-sm font-medium">
       <div class="grid gap-y-1">
-        <label for="edit-note-title">Title</label>
-        <Input type="text" id="edit-note-title" bind:value={formTitle} placeholder="Router admin details" />
+        <label for="update-note-title">Title</label>
+        <Input type="text" id="update-note-title" bind:value={formTitle} placeholder="Router admin details" />
       </div>
 
       <div class="grid gap-y-1">
         <div class="flex items-center justify-between">
-          <label for="edit-note-content">New content (leave empty to keep current)</label>
+          <label for="update-note-content">New content (leave empty to keep current)</label>
           <span class={['text-xs font-normal', contentTooLong ? 'text-destructive' : 'text-foreground-alt']}>
             {contentLength}/{NOTE_CONTENT_MAX_CHARS}
           </span>
         </div>
         <Textarea
           rows={6}
-          id="edit-note-content"
+          id="update-note-content"
           bind:value={formContent}
           aria-invalid={contentTooLong}
           placeholder="Leave empty to keep current"
@@ -100,16 +100,16 @@
       </div>
 
       <div class="grid gap-y-1">
-        <label for="edit-note-color">Color</label>
-        <ColorPicker id="edit-note-color" bind:value={formColor} />
+        <label for="update-note-color">Color</label>
+        <ColorPicker id="update-note-color" bind:value={formColor} />
       </div>
 
       <div class="grid gap-y-1">
-        <label for="edit-note-category">Category</label>
+        <label for="update-note-category">Category</label>
         <Select
           items={categoryItems}
           value={formCategoryId}
-          id="edit-note-category"
+          id="update-note-category"
           placeholder="No category"
           onValueChange={(v) => (formCategoryId = v)}
         />

@@ -5,9 +5,9 @@
   import Modal from '@/components/modal.svelte'
   import ColorPicker from '@/components/color-picker.svelte'
   import { CATEGORY_DEFAULT_COLOR, CATEGORY_ICON_MAX_CHARS, CATEGORY_NAME_MAX_CHARS, CATEGORY_ICONS } from '$lib/consts'
-  import type { ModalEditCategoryProps } from '@/components/types'
+  import type { ModalUpdateCategoryProps } from '@/components/types'
 
-  let { open = $bindable(false), entry = null, onupdate }: ModalEditCategoryProps = $props()
+  let { open = $bindable(false), entry = null, onupdate }: ModalUpdateCategoryProps = $props()
 
   let formName = $state('')
   let formError = $state('')
@@ -57,7 +57,7 @@
   }
 </script>
 
-<Modal bind:open title="Edit category">
+<Modal bind:open title="Update category">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
     <section class="flex flex-col gap-y-4 text-sm font-medium">
       <div class="grid gap-y-1">

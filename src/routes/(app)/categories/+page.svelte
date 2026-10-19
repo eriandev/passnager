@@ -4,10 +4,10 @@
   import Plus from 'phosphor-svelte/lib/PlusIcon'
   import Alert from '@/components/alert.svelte'
   import Button from '@/components/button.svelte'
+  import { useCategories } from '$lib/category.svelte'
   import CategoryCard from '@/components/card-category.svelte'
   import ModalAddCate from '@/components/modal-add-cate.svelte'
-  import ModalEditCate from '@/components/modal-edit-cate.svelte'
-  import { useCategories } from '$lib/category.svelte'
+  import ModalUpdateCate from '@/components/modal-update-cate.svelte'
   import type { EntryCategoryProps } from '$lib/types'
 
   const auth = useAuth()
@@ -16,9 +16,9 @@
   let deleting = $state(false)
   let deleteTargetId = $state('')
   let showAddModal = $state(false)
-  let showEditModal = $state(false)
+  let showUpdateModal = $state(false)
   let showDeleteAlert = $state(false)
-  let editingEntry = $state<EntryCategoryProps | null>(null)
+  let updatingEntry = $state<EntryCategoryProps | null>(null)
 
   $effect(() => {
     if (auth.isUnlocked) {
@@ -32,9 +32,9 @@
     showAddModal = true
   }
 
-  function openEdit(entry: EntryCategoryProps) {
-    editingEntry = entry
-    showEditModal = true
+  function openUpdate(entry: EntryCategoryProps) {
+    updatingEntry = entry
+    showUpdateModal = true
   }
 
   function confirmDelete(id: string) {
@@ -82,7 +82,7 @@
     {:else}
       <div class="flex flex-col gap-3">
         {#each categories.list as entry (entry.id)}
-          <CategoryCard {entry} onedit={openEdit} ondelete={confirmDelete} />
+          <CategoryCard {entry} onupdate={openUpdate} ondelete={confirmDelete} />
         {/each}
       </div>
     {/if}
@@ -97,7 +97,7 @@
 </div>
 
 <ModalAddCate bind:open={showAddModal} onadd={categories.add} />
-<ModalEditCate bind:open={showEditModal} entry={editingEntry} onupdate={categories.update} />
+<ModalUpdateCate bind:open={showUpdateModal} entry={updatingEntry} onupdate={categories.update} />
 <Alert
   title="Delete category"
   bind:open={showDeleteAlert}

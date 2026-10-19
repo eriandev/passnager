@@ -13,9 +13,9 @@
       action: copyPassword,
     },
     {
-      title: 'Edit',
+      title: 'Update',
       icon: PencilSimple,
-      action: () => onedit(entry),
+      action: () => onupdate(entry),
     },
     {
       icon: Trash,
@@ -24,7 +24,7 @@
     },
   ] as const
 
-  let { entry, onedit, ondelete, oncopy, categories }: CardPasswordProps = $props()
+  let { entry, onupdate, ondelete, oncopy, categories }: CardPasswordProps = $props()
 
   const color = $derived(
     categories.find((category) => category.id === entry.categoryId)?.color ?? CATEGORY_DEFAULT_COLOR,

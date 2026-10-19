@@ -32,7 +32,7 @@ export interface CardAction {
 }
 export interface CardProps<T> {
   entry: T
-  onedit: (entry: T) => void
+  onupdate: (entry: T) => void
   ondelete: (id: string) => void
 }
 export interface CardPasswordProps extends CardProps<EntryPasswordProps> {
@@ -65,18 +65,18 @@ export interface ModalAddPasswordProps {
   categories: EntryCategoryProps[]
   onadd: (data: EntryPasswordData & { password: string }) => Promise<void>
 }
-export interface ModalEditCategoryProps {
+export interface ModalUpdateCategoryProps {
   open: boolean
   entry: EntryCategoryProps | null
   onupdate: (id: string, data: EntryCategoryData) => Promise<void>
 }
-export interface ModalEditNoteProps {
+export interface ModalUpdateNoteProps {
   open: boolean
   entry: EntryNoteProps | null
   categories: EntryCategoryProps[]
   onupdate: (id: string, data: EntryNoteData) => Promise<void>
 }
-export interface ModalEditPasswordProps {
+export interface ModalUpdatePasswordProps {
   open: boolean
   entry: EntryPasswordProps | null
   categories: EntryCategoryProps[]

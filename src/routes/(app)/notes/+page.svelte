@@ -10,7 +10,7 @@
   import Select from '@/components/select.svelte'
   import CardNote from '@/components/card-note.svelte'
   import ModalAddNote from '@/components/modal-add-note.svelte'
-  import ModalEditNote from '@/components/modal-edit-note.svelte'
+  import ModalUpdateNote from '@/components/modal-update-note.svelte'
   import { categoryLabel, useCategories } from '$lib/category.svelte'
   import type { EntryNoteProps } from '$lib/types'
 
@@ -22,10 +22,10 @@
   let deleting = $state(false)
   let deleteTargetId = $state('')
   let showAddModal = $state(false)
-  let showEditModal = $state(false)
+  let showUpdateModal = $state(false)
   let showDeleteAlert = $state(false)
   let filterCategory = $state<string | null>(null)
-  let editingEntry = $state<EntryNoteProps | null>(null)
+  let updatingEntry = $state<EntryNoteProps | null>(null)
 
   const searchTerm = $derived(query.trim().toLocaleLowerCase())
   const categoryItems = $derived([
@@ -53,9 +53,9 @@
     showAddModal = true
   }
 
-  function openEdit(entry: EntryNoteProps) {
-    editingEntry = entry
-    showEditModal = true
+  function openUpdate(entry: EntryNoteProps) {
+    updatingEntry = entry
+    showUpdateModal = true
   }
 
   function confirmDelete(id: string) {
@@ -125,8 +125,8 @@
         {#each filtered as entry (entry.id)}
           <CardNote
             {entry}
-            onedit={openEdit}
             oncopy={handleCopy}
+            onupdate={openUpdate}
             ondelete={confirmDelete}
             categories={categories.list}
           />
@@ -144,7 +144,12 @@
 </div>
 
 <ModalAddNote bind:open={showAddModal} onadd={notes.add} categories={categories.list} />
-<ModalEditNote bind:open={showEditModal} entry={editingEntry} onupdate={notes.update} categories={categories.list} />
+<ModalUpdateNote
+  bind:open={showUpdateModal}
+  entry={updatingEntry}
+  onupdate={notes.update}
+  categories={categories.list}
+/>
 <Alert
   title="Delete note"
   bind:open={showDeleteAlert}

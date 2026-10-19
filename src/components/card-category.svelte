@@ -8,9 +8,9 @@
 
   const actions = [
     {
-      title: 'Edit',
+      title: 'Update',
       icon: PencilSimple,
-      action: () => onedit(entry),
+      action: () => onupdate(entry),
     },
     {
       icon: Trash,
@@ -19,7 +19,7 @@
     },
   ] as const
 
-  let { entry, onedit, ondelete }: CardProps<EntryCategoryProps> = $props()
+  let { entry, onupdate, ondelete }: CardProps<EntryCategoryProps> = $props()
 </script>
 
 <article
