@@ -88,6 +88,10 @@ export interface ModalProps {
   description?: string
   children: Snippet
 }
+export interface ModalUpdateMasterPasswordProps {
+  open: boolean
+  onchange: (oldPassword: string, newPassword: string) => Promise<boolean>
+}
 export type PasswordInputProps = Omit<InputProps, 'rightIcon'>
 export interface SelectProps {
   id?: string
