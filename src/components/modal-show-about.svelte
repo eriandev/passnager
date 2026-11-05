@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { AlertDialog } from 'bits-ui'
-  import { invoke } from '@tauri-apps/api/core'
-  import LockKey from 'phosphor-svelte/lib/LockKeyIcon'
+  import Icon from '@/components/icon.svelte'
   import Modal from '@/components/modal.svelte'
+  import { invoke } from '@tauri-apps/api/core'
 
   let appName = $state('')
   let appVersion = $state('')
@@ -25,7 +25,7 @@
         <div
           class="flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-secondary text-contrast"
         >
-          <LockKey class="size-8" />
+          <Icon name="lock" class="size-8" />
         </div>
         <hgroup class="grid gap-y-1">
           <h1 class="text-2xl font-bold text-foreground">{appName}</h1>

@@ -1,6 +1,7 @@
+import type { Snippet } from 'svelte'
 import type { ButtonRootProps } from 'bits-ui'
-import type { Component, Snippet } from 'svelte'
-import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/elements'
+import type { IconName } from 'virtual:usesvelte/inline-svg'
+import type { HTMLInputAttributes, HTMLTextareaAttributes, SVGAttributes } from 'svelte/elements'
 import type {
   EntryCategoryData,
   EntryCategoryProps,
@@ -26,7 +27,7 @@ export type ButtonProps = ButtonRootProps & {
 }
 export interface CardAction {
   title: string
-  icon?: Component
+  icon: IconName
   danger?: boolean
   action?: () => void
 }
@@ -46,6 +47,12 @@ export interface CardNoteProps extends CardProps<EntryNoteProps> {
 export interface ColorPickerProps {
   id?: string
   value?: string
+}
+export interface IconProps extends SVGAttributes<SVGSVGElement> {
+  name: IconName
+  size?: number
+  width?: number
+  height?: number
 }
 export interface InputProps extends HTMLInputAttributes {
   leftIcon?: Snippet

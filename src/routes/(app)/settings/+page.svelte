@@ -1,6 +1,6 @@
 <script lang="ts">
-  import CaretRight from 'phosphor-svelte/lib/CaretRightIcon'
   import { useAuth } from '$lib/auth.svelte'
+  import Icon from '@/components/icon.svelte'
   import { useNavigation } from '@/lib/navigation.svelte'
   import ModalAboutApp from '@/components/modal-show-about.svelte'
   import ModalUpdateMaster from '@/components/modal-update-master.svelte'
@@ -63,7 +63,7 @@
               <h3>{title}</h3>
 
               {#if action.type === 'route'}
-                <CaretRight size="16" weight="bold" />
+                <Icon name="chevron-right" size={16} />
               {/if}
             </button>
           {/each}

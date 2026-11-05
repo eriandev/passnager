@@ -1,8 +1,7 @@
 <script lang="ts">
   import { Toggle } from 'bits-ui'
+  import Icon from '@/components/icon.svelte'
   import Input from '@/components/input.svelte'
-  import LockKey from 'phosphor-svelte/lib/LockKeyIcon'
-  import LockKeyOpen from 'phosphor-svelte/lib/LockKeyOpenIcon'
   import type { PasswordInputProps } from '@/components/types'
 
   let { value = $bindable(), class: extraClass, ...restProps }: PasswordInputProps = $props()
@@ -18,9 +17,9 @@
       bind:pressed={isUnlocked}
     >
       {#if isUnlocked}
-        <LockKeyOpen class="size-6" />
+        <Icon name="lock-open" class="size-6" />
       {:else}
-        <LockKey class="size-6 text-muted-foreground" />
+        <Icon name="lock" class="size-6 text-muted-foreground" />
       {/if}
     </Toggle.Root>
   {/snippet}

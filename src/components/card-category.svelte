@@ -1,6 +1,4 @@
 <script lang="ts">
-  import Trash from 'phosphor-svelte/lib/TrashIcon'
-  import PencilSimple from 'phosphor-svelte/lib/PencilSimpleIcon'
   import CardAction from '@/components/card-action.svelte'
   import { CATEGORY_DEFAULT_COLOR } from '$lib/consts'
   import type { CardProps } from '@/components/types'
@@ -8,12 +6,12 @@
 
   const actions = [
     {
+      icon: 'edit',
       title: 'Update',
-      icon: PencilSimple,
       action: () => onupdate(entry),
     },
     {
-      icon: Trash,
+      icon: 'trash',
       title: 'Delete',
       action: () => ondelete(entry.id),
     },

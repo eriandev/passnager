@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Motion } from 'svelte-motion'
-  import LockKey from 'phosphor-svelte/lib/LockKeyIcon'
+  import Icon from '@/components/icon.svelte'
 </script>
 
 <Motion let:motion initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
@@ -43,7 +43,7 @@
               animate={{ rotate: [0, 10, -10, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <LockKey class="size-6" />
+              <Icon name="lock" class="size-6" />
             </Motion>
           </div>
         </Motion>

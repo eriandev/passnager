@@ -1,26 +1,23 @@
 <script lang="ts">
-  import Copy from 'phosphor-svelte/lib/CopyIcon'
-  import Trash from 'phosphor-svelte/lib/TrashIcon'
-  import NoteBlank from 'phosphor-svelte/lib/NoteBlankIcon'
-  import PencilSimple from 'phosphor-svelte/lib/PencilSimpleIcon'
-  import CardAction from '@/components/card-action.svelte'
+  import Icon from '@/components/icon.svelte'
   import { NOTE_DEFAULT_COLOR } from '$lib/consts'
   import { categoryLabel } from '$lib/category.svelte'
+  import CardAction from '@/components/card-action.svelte'
   import type { CardNoteProps } from '@/components/types'
 
   const actions = [
     {
+      icon: 'copy',
       title: 'Copy note',
-      icon: Copy,
       action: () => copyNote(),
     },
     {
+      icon: 'edit',
       title: 'Update',
-      icon: PencilSimple,
       action: () => onupdate(entry),
     },
     {
-      icon: Trash,
+      icon: 'trash',
       title: 'Delete',
       action: () => ondelete(entry.id),
     },
@@ -39,7 +36,7 @@
   class="flex items-center gap-x-4 rounded-card border-border-card bg-background-alt p-4 transition-colors hover:bg-muted"
 >
   <section class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-    <NoteBlank class="size-5" weight="fill" style="color:{entry.color ?? NOTE_DEFAULT_COLOR}" />
+    <Icon name="note" class="size-5" style="color:{entry.color ?? NOTE_DEFAULT_COLOR}" />
   </section>
 
   <section class="min-w-0 flex-1">

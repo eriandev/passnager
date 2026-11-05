@@ -1,7 +1,7 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { useAuth } from '$lib/auth.svelte'
-  import Plus from 'phosphor-svelte/lib/PlusIcon'
+  import Icon from '@/components/icon.svelte'
   import Alert from '@/components/alert.svelte'
   import Button from '@/components/button.svelte'
   import { useCategories } from '$lib/category.svelte'
@@ -90,7 +90,7 @@
 
   <footer class="sticky w-full bottom-0 left-0 right-0 max-w-4xl mx-auto">
     <Button onclick={openAdd} class="flex gap-x-2">
-      <Plus class="size-5" />
+      <Icon name="add" class="size-5" />
       Add category
     </Button>
   </footer>

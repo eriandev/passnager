@@ -1,8 +1,8 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { useAuth } from '$lib/auth.svelte'
+  import Icon from '@/components/icon.svelte'
   import Button from '@/components/button.svelte'
-  import LockKey from 'phosphor-svelte/lib/LockKeyIcon'
   import { useNavigation } from '$lib/navigation.svelte'
   import PasswordInput from '@/components/password-input.svelte'
 
@@ -44,7 +44,7 @@
         <div
           class="flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-secondary text-contrast"
         >
-          <LockKey class="size-8" />
+          <Icon name="lock" class="size-8" />
         </div>
         <hgroup class="text-center">
           <h1 class="text-2xl font-bold text-foreground">Passnager</h1>

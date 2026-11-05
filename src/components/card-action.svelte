@@ -1,7 +1,8 @@
 <script lang="ts">
+  import Icon from '@/components/icon.svelte'
   import type { CardAction } from '@/components/types'
 
-  let { title, danger, action, icon: Icon }: CardAction = $props()
+  let { title, danger, icon, action }: CardAction = $props()
 </script>
 
 <button
@@ -13,5 +14,5 @@
   ]}
   onclick={action}
 >
-  <Icon class="size-4" />
+  <Icon name={icon} class="size-4" />
 </button>

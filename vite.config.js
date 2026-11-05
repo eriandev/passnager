@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { sveltekit } from '@sveltejs/kit/vite'
 import adapter from '@sveltejs/adapter-static'
+import { inlineSvg } from '@usesvelte/inline-svg/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 
 const host = process.env.TAURI_DEV_HOST
@@ -11,6 +12,7 @@ const host = process.env.TAURI_DEV_HOST
 // https://vite.dev/config/
 export default defineConfig(() => ({
   plugins: [
+    inlineSvg(),
     tailwindcss(),
     sveltekit({
       preprocess: vitePreprocess(),

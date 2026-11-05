@@ -1,8 +1,8 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { invoke } from '@tauri-apps/api/core'
-  import Plus from 'phosphor-svelte/lib/PlusIcon'
   import { useAuth } from '$lib/auth.svelte'
+  import Icon from '@/components/icon.svelte'
   import Input from '@/components/input.svelte'
   import Alert from '@/components/alert.svelte'
   import Button from '@/components/button.svelte'
@@ -141,7 +141,7 @@
 
   <footer class="sticky w-full bottom-0 left-0 right-0 max-w-4xl mx-auto">
     <Button onclick={openAdd} class="flex gap-x-2">
-      <Plus class="size-5" />
+      <Icon name="add" class="size-5" />
       Add password
     </Button>
   </footer>

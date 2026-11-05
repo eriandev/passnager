@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useAuth } from '$lib/auth.svelte'
-  import Warning from 'phosphor-svelte/lib/WarningIcon'
+  import Icon from '@/components/icon.svelte'
   import { useNavigation } from '$lib/navigation.svelte'
   import Loading from '@/components/loading.svelte'
   import type { VaultStatus } from '$lib/types'
@@ -71,7 +71,7 @@
     <Loading />
   {:else}
     <section class="flex w-full max-w-lg flex-col items-center gap-4 text-center">
-      <Warning class="size-8 text-foreground-alt" />
+      <Icon name="warning" class="size-8 text-foreground-alt" />
       <h1 class="text-lg font-semibold tracking-tight">{refusal.title}</h1>
       <p class="text-sm text-pretty text-foreground-alt">{refusal.body}</p>
       <p class="text-sm text-pretty text-foreground-alt">{refusal.advice}</p>
