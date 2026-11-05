@@ -23,7 +23,7 @@ export interface AlertProps {
   }>
 }
 export type ButtonProps = ButtonRootProps & {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'danger' | 'inverted' | 'outlined' | 'ghost'
 }
 export interface CardAction {
   title: string
@@ -57,6 +57,10 @@ export interface IconProps extends SVGAttributes<SVGSVGElement> {
 export interface InputProps extends HTMLInputAttributes {
   leftIcon?: Snippet
   rightIcon?: Snippet
+}
+export interface LogoProps {
+  showName?: boolean
+  showVersion?: boolean
 }
 export interface ModalAddCategoryProps {
   open: boolean

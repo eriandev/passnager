@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from '@/components/icon.svelte'
+  import Logo from '@/components/logo.svelte'
   import type { SidebarProps } from '@/components/types'
 
   type NavPath = (typeof navItems)[number]['path']
@@ -26,12 +27,9 @@
   }
 </script>
 
-<aside class="flex h-full w-60 flex-col border-r border-dark-10">
-  <header class="flex items-center gap-3 border-b border-dark-10 px-5 py-4">
-    <div class="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-primary to-secondary">
-      <Icon name="lock" class="size-4" />
-    </div>
-    <span class="text-lg font-bold text-white">Passnager</span>
+<aside class="flex h-full w-64 flex-col bg-neutral-120">
+  <header class="px-5 py-4">
+    <Logo showName showVersion />
   </header>
 
   <nav class="flex-1 flex flex-col gap-y-1 px-3 py-4">
@@ -39,37 +37,55 @@
       <button
         onclick={() => handleNavigate(item.path)}
         class={[
-          'flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-          { 'bg-primary/20 text-primary': currentPath === item.path },
-          { 'text-foreground hover:bg-primary/20': currentPath !== item.path },
+          'group flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-30 transition-colors duration-150',
+          { 'bg-primary-90 text-primary-30': currentPath === item.path },
+          { 'hover:bg-primary-90 hover:text-neutral-10': currentPath !== item.path },
         ]}
       >
-        <Icon name={item.icon} class="size-5" />
+        <span
+          class={[
+            'flex size-5 shrink-0 items-center justify-center transition-transform group-hover:scale-110',
+            { 'scale-110': currentPath === item.path },
+          ]}
+        >
+          <Icon name={item.icon} class="size-5" />
+        </span>
         {item.label}
       </button>
     {/each}
   </nav>
 
-  <footer class="flex flex-col gap-y-1 border-t border-dark-10 p-3">
-    <button
-      class={[
-        'flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-        { 'bg-primary/20 text-primary': currentPath === settingsPath },
-        { 'text-foreground hover:bg-primary/20': currentPath !== settingsPath },
-      ]}
-      onclick={handleSettingsNavigation}
-    >
-      <Icon name="settings" class="size-5" />
-      Settings
-    </button>
+  <footer class="p-3">
+    <div class="flex flex-col gap-y-1 border-t border-neutral-100 pt-2">
+      <button
+        class={[
+          'group flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-30 transition-colors duration-150',
+          { 'bg-primary-90 text-primary-30': currentPath === settingsPath },
+          { 'hover:bg-primary-90 hover:text-neutral-10': currentPath !== settingsPath },
+        ]}
+        onclick={handleSettingsNavigation}
+      >
+        <span
+          class={[
+            'flex shrink-0 items-center justify-center transition-transform group-hover:scale-110',
+            { 'scale-110': currentPath === settingsPath },
+          ]}
+        >
+          <Icon name="settings" class="size-5" />
+        </span>
+        Settings
+      </button>
 
-    <button
-      class="group flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-destructive/20 hover:text-destructive"
-      onclick={handleLock}
-    >
-      <Icon name="lock-open" class="size-5 group-hover:hidden" />
-      <Icon name="lock" class="size-5 hidden group-hover:block" />
-      Lock
-    </button>
+      <button
+        class="group flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-destructive-100/85 hover:text-destructive-20"
+        onclick={handleLock}
+      >
+        <Icon name="lock-open" class="size-5 group-hover:hidden" />
+        <span class="hidden scale-110 group-hover:block">
+          <Icon name="lock" class="size-5" />
+        </span>
+        Lock Vault
+      </button>
+    </div>
   </footer>
 </aside>
