@@ -2,7 +2,7 @@
   import { Button } from 'bits-ui'
   import type { ButtonProps } from '@/components/types'
 
-  let { children, class: extraClass, variant = 'primary', ...restProps }: ButtonProps = $props()
+  let { children, class: extraClass, variant = 'secondary', ...restProps }: ButtonProps = $props()
 </script>
 
 <Button.Root {...restProps} class={['btn', variant, extraClass]}>
