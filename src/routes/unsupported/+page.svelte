@@ -71,7 +71,7 @@
     <Loading />
   {:else}
     <section class="flex w-full max-w-lg flex-col items-center gap-4 text-center">
-      <Icon name="warning" class="size-8 text-foreground-alt" />
+      <Icon name="warning" size={32} class="text-foreground-alt" />
       <h1 class="text-lg font-semibold tracking-tight">{refusal.title}</h1>
       <p class="text-sm text-pretty text-foreground-alt">{refusal.body}</p>
       <p class="text-sm text-pretty text-foreground-alt">{refusal.advice}</p>

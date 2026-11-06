@@ -90,7 +90,7 @@
 
   <footer class="sticky w-full bottom-0 left-0 right-0 max-w-4xl mx-auto">
     <Button onclick={openAdd} class="flex gap-x-2">
-      <Icon name="add" class="size-5" />
+      <Icon name="add" size={20} />
       Add category
     </Button>
   </footer>

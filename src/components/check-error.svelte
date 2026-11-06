@@ -7,7 +7,7 @@
 
 <main class="grid h-screen w-full place-items-center px-4">
   <section class="flex w-full max-w-md flex-col items-center gap-4 text-center">
-    <Icon name="warning" class="size-8 text-foreground-alt" />
+    <Icon name="warning" size={32} class="text-foreground-alt" />
     <h1 class="text-lg font-semibold tracking-tight">Could not read your vault</h1>
     <p class="text-foreground-alt text-sm">
       Passnager could not open its database, so it cannot tell whether a vault exists. Nothing has been changed. This

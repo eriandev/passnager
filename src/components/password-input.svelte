@@ -17,9 +17,9 @@
       bind:pressed={isUnlocked}
     >
       {#if isUnlocked}
-        <Icon name="lock-open" class="size-6" />
+        <Icon name="lock-open" size={24} />
       {:else}
-        <Icon name="lock" class="size-6 text-neutral-30" />
+        <Icon name="lock" size={24} class="text-neutral-30" />
       {/if}
     </Toggle.Root>
   {/snippet}

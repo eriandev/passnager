@@ -36,7 +36,7 @@
   class="flex items-center gap-x-4 rounded-card border-border-card bg-background-alt p-4 transition-colors hover:bg-muted"
 >
   <section class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-    <Icon name="note" class="size-5" style="color:{entry.color ?? NOTE_DEFAULT_COLOR}" />
+    <Icon name="note" size={20} style="color:{entry.color ?? NOTE_DEFAULT_COLOR}" />
   </section>
 
   <section class="min-w-0 flex-1">

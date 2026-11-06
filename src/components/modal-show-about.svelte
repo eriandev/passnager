@@ -25,7 +25,7 @@
         <div
           class="flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-secondary text-contrast"
         >
-          <Icon name="lock" class="size-8" />
+          <Icon name="lock" size={32} />
         </div>
         <hgroup class="grid gap-y-1">
           <h1 class="text-2xl font-bold text-foreground">{appName}</h1>

@@ -48,7 +48,7 @@
             { 'scale-110': currentPath === item.path },
           ]}
         >
-          <Icon name={item.icon} class="size-5" />
+          <Icon name={item.icon} size={20} />
         </span>
         {item.label}
       </button>
@@ -71,7 +71,7 @@
             { 'scale-110': currentPath === settingsPath },
           ]}
         >
-          <Icon name="settings" class="size-5" />
+          <Icon name="settings" size={20} />
         </span>
         Settings
       </button>
@@ -82,7 +82,7 @@
       >
         <Icon name="lock-open" class="size-5 group-hover:hidden" />
         <span class="hidden scale-110 group-hover:block">
-          <Icon name="lock" class="size-5" />
+          <Icon name="lock" size={20} />
         </span>
         Lock Vault
       </button>

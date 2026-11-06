@@ -14,5 +14,5 @@
   ]}
   onclick={action}
 >
-  <Icon name={icon} class="size-4" />
+  <Icon name={icon} size={16} />
 </button>

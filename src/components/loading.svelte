@@ -43,7 +43,7 @@
               animate={{ rotate: [0, 10, -10, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <Icon name="lock" class="size-6" />
+              <Icon name="lock" size={24} />
             </Motion>
           </div>
         </Motion>
