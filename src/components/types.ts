@@ -55,8 +55,8 @@ export interface IconProps extends SVGAttributes<SVGSVGElement> {
   height?: number
 }
 export interface InputProps extends HTMLInputAttributes {
-  leftIcon?: Snippet
-  rightIcon?: Snippet
+  leftSlot?: Snippet
+  rightSlot?: Snippet
 }
 export interface LogoProps {
   showName?: boolean
@@ -103,7 +103,7 @@ export interface ModalUpdateMasterPasswordProps {
   open: boolean
   onchange: (oldPassword: string, newPassword: string) => Promise<boolean>
 }
-export type PasswordInputProps = Omit<InputProps, 'rightIcon'>
+export type PasswordInputProps = Omit<InputProps, 'rightSlot'>
 export interface SelectProps {
   id?: string
   /**

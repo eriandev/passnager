@@ -1,21 +1,25 @@
 <script lang="ts">
   import type { InputProps } from '@/components/types'
 
-  let { id, leftIcon, rightIcon, class: extraClass, value = $bindable(), ...restProps }: InputProps = $props()
+  let { id, leftSlot, rightSlot, class: extraClass, value = $bindable(), ...restProps }: InputProps = $props()
 </script>
 
 <label
   class={[
-    'flex w-full gap-x-2.25 min-h-input items-center rounded-card-sm py-1 px-2.5 border border-border-input bg-background',
+    'flex w-full items-center gap-x-1.5 rounded-xl border border-neutral-90 bg-neutral-110 py-0.5',
+    {
+      'pl-1': typeof leftSlot !== 'undefined',
+      'pr-1': typeof rightSlot !== 'undefined',
+    },
     extraClass,
   ]}
 >
-  {@render leftIcon?.()}
+  {@render leftSlot?.()}
   <input
     {id}
     bind:value
-    class="inline-flex h-full w-full text-sm placeholder:text-foreground-alt/50 hover:border-dark-40 focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background focus:outline-none"
+    class="inline-flex min-h-11 w-full px-2.5 text-sm text-neutral-20 placeholder:text-neutral-40 hover:border-neutral-40"
     {...restProps}
   />
-  {@render rightIcon?.()}
+  {@render rightSlot?.()}
 </label>

@@ -4,22 +4,22 @@
   import Input from '@/components/input.svelte'
   import type { PasswordInputProps } from '@/components/types'
 
-  let { value = $bindable(), class: extraClass, ...restProps }: PasswordInputProps = $props()
-
+  let { value = $bindable(), ...restProps }: PasswordInputProps = $props()
   let isUnlocked = $state(false)
+  let type = $derived(isUnlocked ? 'text' : 'password')
 </script>
 
-<Input bind:value {...restProps} type={isUnlocked ? 'text' : 'password'} class={['pr-1!', extraClass]}>
-  {#snippet rightIcon()}
+<Input bind:value {...restProps} {type}>
+  {#snippet rightSlot()}
     <Toggle.Root
       aria-label="toggle password visibility"
-      class="flex cursor-pointer size-10 shrink-0 items-center justify-center hover:bg-muted active:bg-dark-10 data-[state=on]:bg-muted data-[state=off]:text-foreground-alt data-[state=on]:text-foreground active:data-[state=on]:bg-dark-10 rounded-card-sm transition-all active:scale-[0.98]"
+      class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-all duration-150 hover:bg-neutral-100 active:scale-[0.98] active:bg-neutral-90 data-[state=off]:text-neutral-10 data-[state=on]:bg-neutral-100 data-[state=on]:text-neutral-10 active:data-[state=on]:bg-neutral-90"
       bind:pressed={isUnlocked}
     >
       {#if isUnlocked}
         <Icon name="lock-open" class="size-6" />
       {:else}
-        <Icon name="lock" class="size-6 text-muted-foreground" />
+        <Icon name="lock" class="size-6 text-neutral-30" />
       {/if}
     </Toggle.Root>
   {/snippet}
