@@ -16,6 +16,7 @@ declare module 'virtual:usesvelte/inline-svg' {
     | 'key'
     | 'lock'
     | 'lock-open'
+    | 'logo'
     | 'more-horizontal'
     | 'more-vertical'
     | 'note'

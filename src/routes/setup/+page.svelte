@@ -1,7 +1,7 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { useAuth } from '$lib/auth.svelte'
-  import Icon from '@/components/icon.svelte'
+  import Logo from '@/components/logo.svelte'
   import Button from '@/components/button.svelte'
   import { PASSWORD_MIN_CHARS } from '@/lib/consts'
   import { useNavigation } from '$lib/navigation.svelte'
@@ -49,19 +49,12 @@
 
 <main class="grid min-h-screen w-full place-items-center px-4">
   <article
-    class="flex w-full max-w-md flex-col gap-4 rounded-xl border border-dark-10 bg-background-alt px-2 py-4 shadow-card"
+    class="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-neutral-90 bg-neutral-100 px-2 py-4 shadow-lg"
   >
     <form class="p-4 grid gap-y-8" onsubmit={handleSubmit}>
-      <header class="flex flex-col items-center gap-3">
-        <div
-          class="flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-secondary text-contrast"
-        >
-          <Icon name="lock" class="size-8" />
-        </div>
-        <hgroup class="text-center grid gap-y-1">
-          <h1 class="text-2xl font-bold text-foreground">Passnager</h1>
-          <p class="text-sm text-foreground-alt">Set up your master password to get started</p>
-        </hgroup>
+      <header class="grid justify-center gap-y-1">
+        <Logo size={64} showName orientation="vertical" />
+        <p class="text-sm text-neutral-30">Enter your master password to unlock</p>
       </header>
 
       <section class="grid gap-y-4">

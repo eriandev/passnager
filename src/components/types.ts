@@ -59,8 +59,10 @@ export interface InputProps extends HTMLInputAttributes {
   rightSlot?: Snippet
 }
 export interface LogoProps {
+  size?: number
   showName?: boolean
   showVersion?: boolean
+  orientation?: 'horizontal' | 'vertical'
 }
 export interface ModalAddCategoryProps {
   open: boolean
