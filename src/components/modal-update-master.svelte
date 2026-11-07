@@ -14,6 +14,8 @@
   let formConfirm = $state('')
   let submitting = $state(false)
 
+  const actionLabel = $derived(submitting ? 'Changing...' : 'Change password')
+
   $effect(() => {
     if (open) {
       formError = ''
@@ -60,7 +62,7 @@
 
 <Modal bind:open title="Change master password">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="change-pass-current">Current password</label>
         <PasswordInput id="change-pass-current" autocomplete="off" bind:value={formOld} disabled={submitting} />
@@ -96,7 +98,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Changing...' : 'Change password'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>

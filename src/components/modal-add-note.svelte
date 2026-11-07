@@ -20,7 +20,9 @@
   let formCategoryId = $state<string | null>(null)
 
   const contentLength = $derived(Array.from(formContent).length)
+  const actionLabel = $derived(submitting ? 'Adding...' : 'Add note')
   const contentTooLong = $derived(contentLength > NOTE_CONTENT_MAX_CHARS)
+  const characterCounterTextColor = $derived(contentTooLong ? 'text-destructive' : 'text-neutral-30')
 
   const categoryItems = $derived([
     { label: 'No category', value: '' },
@@ -82,9 +84,9 @@
   }
 </script>
 
-<Modal bind:open title="New note">
+<Modal bind:open title="New Note">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="add-note-title">Title</label>
         <Input type="text" id="add-note-title" bind:value={formTitle} placeholder="Note title" />
@@ -93,7 +95,7 @@
       <div class="grid gap-y-1">
         <div class="flex items-center justify-between">
           <label for="add-note-content">Content</label>
-          <span class={['text-xs font-normal', contentTooLong ? 'text-destructive' : 'text-foreground-alt']}>
+          <span class={['text-xs font-normal', characterCounterTextColor]}>
             {contentLength}/{NOTE_CONTENT_MAX_CHARS}
           </span>
         </div>
@@ -130,7 +132,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Adding...' : 'Add note'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>

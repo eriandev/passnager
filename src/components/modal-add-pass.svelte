@@ -17,6 +17,7 @@
   let submitting = $state(false)
   let formCategoryId = $state<string | null>(null)
 
+  const actionLabel = $derived(submitting ? 'Adding...' : 'Create category')
   const categoryItems = $derived([
     { label: 'No category', value: '' },
     ...categories.map((cate) => ({ label: categoryLabel(cate), value: cate.id })),
@@ -76,9 +77,9 @@
   }
 </script>
 
-<Modal bind:open title="New password">
+<Modal bind:open title="New Password">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="add-pass-username">Username</label>
         <Input type="text" id="add-pass-username" bind:value={formUsername} placeholder="user@example.com" />
@@ -112,7 +113,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Adding...' : 'Add password'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>

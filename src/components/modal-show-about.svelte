@@ -1,43 +1,23 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
   import { AlertDialog } from 'bits-ui'
-  import Icon from '@/components/icon.svelte'
+  import Logo from '@/components/logo.svelte'
   import Modal from '@/components/modal.svelte'
-  import { invoke } from '@tauri-apps/api/core'
-
-  let appName = $state('')
-  let appVersion = $state('')
 
   let { open = $bindable(false) } = $props()
-
-  onMount(() => {
-    Promise.all([invoke<string>('get_app_version'), invoke<string>('get_app_name')]).then(([version, name]) => {
-      appVersion = version
-      appName = name
-    })
-  })
 </script>
 
 <Modal bind:open>
   <div class="grid gap-y-6 w-full place-items-center p-4">
     <section class="flex w-full max-w-md flex-col items-center gap-6 text-center">
       <header class="flex flex-col items-center gap-3">
-        <div
-          class="flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-secondary text-contrast"
-        >
-          <Icon name="lock" size={32} />
-        </div>
-        <hgroup class="grid gap-y-1">
-          <h1 class="text-2xl font-bold text-foreground">{appName}</h1>
-          <p class="text-sm text-foreground-alt">v{appVersion}</p>
-        </hgroup>
+        <Logo size={64} showName showVersion orientation="vertical" />
       </header>
 
       <article class="flex flex-col gap-2 text-sm">
-        <p>Desktop password manager</p>
-        <div>
-          <p class="text-xs text-muted-foreground">Passwords are encrypted locally with Argon2id + AES-256-GCM.</p>
-          <p class="text-xs text-muted-foreground">Nothing is sent to the Internet.</p>
+        <p class="font-semibold">Desktop password manager</p>
+        <div class="text-xs text-neutral-30">
+          <p>Passwords are encrypted locally with Argon2id + AES-256-GCM.</p>
+          <p>Nothing is sent to the Internet.</p>
         </div>
       </article>
     </section>

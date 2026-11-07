@@ -15,6 +15,8 @@
   let submitting = $state(false)
   let formIcon = $state<string | null>(null)
 
+  const actionLabel = $derived(submitting ? 'Saving...' : 'Save changes')
+
   $effect(() => {
     if (open && entry) {
       formError = ''
@@ -59,7 +61,7 @@
 
 <Modal bind:open title="Update category">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="category-name">Name</label>
         <Input type="text" id="category-name" bind:value={formName} placeholder="My category" />
@@ -96,7 +98,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Saving...' : 'Save changes'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>

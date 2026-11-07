@@ -17,6 +17,7 @@
   let submitting = $state(false)
   let formCategoryId = $state<string | null>(null)
 
+  const actionLabel = $derived(submitting ? 'Saving...' : 'Save changes')
   const categoryItems = $derived([
     { label: 'No category', value: '' },
     ...categories.map((cate) => ({ label: categoryLabel(cate), value: cate.id })),
@@ -76,7 +77,7 @@
 
 <Modal bind:open title="Update password">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="update-pass-username">Username</label>
         <Input type="text" id="update-pass-username" bind:value={formUsername} placeholder="user@example.com" />
@@ -116,7 +117,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Saving...' : 'Save changes'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>

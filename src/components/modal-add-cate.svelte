@@ -15,6 +15,8 @@
   let formIcon = $state<string | null>(null)
   let formColor = $state(CATEGORY_DEFAULT_COLOR)
 
+  const actionLabel = $derived(submitting ? 'Adding...' : 'Create category')
+
   $effect(() => {
     if (open) {
       formName = ''
@@ -56,9 +58,9 @@
   }
 </script>
 
-<Modal bind:open title="New category">
+<Modal bind:open title="New Category">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="category-name">Name</label>
         <Input type="text" id="category-name" bind:value={formName} placeholder="My category" />
@@ -95,7 +97,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Adding...' : 'Create category'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>

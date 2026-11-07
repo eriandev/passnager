@@ -20,7 +20,9 @@
   let formCategoryId = $state<string | null>(null)
 
   const contentLength = $derived(Array.from(formContent).length)
+  const actionLabel = $derived(submitting ? 'Saving...' : 'Save changes')
   const contentTooLong = $derived(contentLength > NOTE_CONTENT_MAX_CHARS)
+  const characterCounterTextColor = $derived(contentTooLong ? 'text-destructive' : 'text-neutral-30')
 
   const categoryItems = $derived([
     { label: 'No category', value: '' },
@@ -77,7 +79,7 @@
 
 <Modal bind:open title="Update note">
   <form onsubmit={handleSubmit} class="grid gap-y-4">
-    <section class="flex flex-col gap-y-4 text-sm font-medium">
+    <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="update-note-title">Title</label>
         <Input type="text" id="update-note-title" bind:value={formTitle} placeholder="Router admin details" />
@@ -86,7 +88,7 @@
       <div class="grid gap-y-1">
         <div class="flex items-center justify-between">
           <label for="update-note-content">New content (leave empty to keep current)</label>
-          <span class={['text-xs font-normal', contentTooLong ? 'text-destructive' : 'text-foreground-alt']}>
+          <span class={['text-xs font-normal', characterCounterTextColor]}>
             {contentLength}/{NOTE_CONTENT_MAX_CHARS}
           </span>
         </div>
@@ -123,7 +125,7 @@
     <section class="flex justify-end gap-x-3">
       <AlertDialog.Cancel type="button" class="btn secondary" disabled={submitting}>Cancel</AlertDialog.Cancel>
       <AlertDialog.Action type="submit" class="btn primary" disabled={submitting}>
-        {submitting ? 'Saving...' : 'Save changes'}
+        {actionLabel}
       </AlertDialog.Action>
     </section>
   </form>
