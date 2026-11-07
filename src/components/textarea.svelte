@@ -7,7 +7,7 @@
 <textarea
   bind:value
   class={[
-    'w-full rounded-card-sm border border-border-input bg-background p-2.5 text-sm placeholder:text-foreground-alt/50 hover:border-dark-40 focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background focus:outline-none',
+    'w-full resize-none rounded-xl border border-neutral-90 bg-neutral-110 p-2.5 text-sm placeholder:text-neutral-40',
     extraClass,
   ]}
   {...restProps}></textarea>
