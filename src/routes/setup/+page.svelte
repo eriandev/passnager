@@ -3,11 +3,13 @@
   import { useAuth } from '$lib/auth.svelte'
   import Logo from '@/components/logo.svelte'
   import Button from '@/components/button.svelte'
+  import { useAppInfo } from '$lib/app-info.svelte'
   import { PASSWORD_MIN_CHARS } from '@/lib/consts'
   import { useNavigation } from '$lib/navigation.svelte'
   import PasswordInput from '@/components/password-input.svelte'
 
   const auth = useAuth()
+  const appInfo = useAppInfo()
   const navigate = useNavigation()
 
   let error = $state('')
@@ -53,7 +55,7 @@
   >
     <form class="p-4 grid gap-y-8" onsubmit={handleSubmit}>
       <header class="grid justify-center gap-y-1">
-        <Logo size={64} showName orientation="vertical" />
+        <Logo size={64} name={appInfo.name} orientation="vertical" />
         <p class="text-sm text-neutral-30">Enter your master password to unlock</p>
       </header>
 

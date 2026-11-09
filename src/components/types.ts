@@ -59,9 +59,10 @@ export interface InputProps extends HTMLInputAttributes {
   rightSlot?: Snippet
 }
 export interface LogoProps {
+  name?: string
   size?: number
-  showName?: boolean
-  showVersion?: boolean
+  version?: string
+  fullTag?: boolean
   orientation?: 'horizontal' | 'vertical'
 }
 export interface ModalAddCategoryProps {
@@ -130,6 +131,8 @@ export interface SelectProps {
   onValueChange: (v: string | null) => void
 }
 export interface SidebarProps {
+  name: string
+  version: string
   currentPath?: string
   onlock: () => void
   onnavigate: (path: string) => void

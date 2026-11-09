@@ -2,6 +2,9 @@
   import { AlertDialog } from 'bits-ui'
   import Logo from '@/components/logo.svelte'
   import Modal from '@/components/modal.svelte'
+  import { useAppInfo } from '$lib/app-info.svelte'
+
+  const appInfo = useAppInfo()
 
   let { open = $bindable(false) } = $props()
 </script>
@@ -10,7 +13,7 @@
   <div class="grid gap-y-6 w-full place-items-center p-4">
     <section class="flex w-full max-w-md flex-col items-center gap-6 text-center">
       <header class="flex flex-col items-center gap-3">
-        <Logo size={64} showName showVersion orientation="vertical" />
+        <Logo size={64} name={appInfo.name} version={appInfo.version} orientation="vertical" />
       </header>
 
       <article class="flex flex-col gap-2 text-sm">

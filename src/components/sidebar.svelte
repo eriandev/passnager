@@ -12,7 +12,7 @@
     { path: '/categories', label: 'Categories', icon: 'folder' },
   ] as const
 
-  let { currentPath = '/', onlock, onnavigate }: SidebarProps = $props()
+  let { name, version, currentPath = '/', onlock, onnavigate }: SidebarProps = $props()
 
   function handleNavigate(path: NavPath) {
     onnavigate(path)
@@ -27,9 +27,9 @@
   }
 </script>
 
-<aside class="flex h-full w-64 flex-col bg-neutral-120">
+<aside class="flex h-full w-64 flex-col bg-neutral-120 border-r border-neutral-100">
   <header class="px-5 py-4">
-    <Logo showName showVersion />
+    <Logo fullTag {name} {version} />
   </header>
 
   <nav class="flex-1 flex flex-col gap-y-1 px-3 py-4">

@@ -2,12 +2,14 @@
   import { page } from '$app/state'
   import type { RouteId } from '$app/types'
   import { useAuth } from '$lib/auth.svelte'
+  import { useAppInfo } from '$lib/app-info.svelte'
   import Loading from '@/components/loading.svelte'
   import Sidebar from '@/components/sidebar.svelte'
   import { useNavigation } from '$lib/navigation.svelte'
   import CheckError from '@/components/check-error.svelte'
 
   const auth = useAuth()
+  const appInfo = useAppInfo()
   const navigate = useNavigation()
 
   let { children } = $props()
@@ -52,8 +54,14 @@
   <CheckError message={auth.configuredError} onretry={handleRetry} />
 {:else if auth.isConfigured && auth.isUnlocked}
   <div class="flex h-screen">
-    <Sidebar {currentPath} onlock={handleLock} onnavigate={handleNavigate} />
-    <main class="flex-1 overflow-auto p-6">
+    <Sidebar
+      {currentPath}
+      name={appInfo.name}
+      version={appInfo.version}
+      onlock={handleLock}
+      onnavigate={handleNavigate}
+    />
+    <main class="flex-1 overflow-auto p-6 pt-12">
       {@render children()}
     </main>
   </div>
