@@ -71,10 +71,10 @@
     <Loading />
   {:else}
     <section class="flex w-full max-w-lg flex-col items-center gap-4 text-center">
-      <Icon name="warning" size={32} class="text-foreground-alt" />
+      <Icon name="warning" size={32} class="text-neutral-30" />
       <h1 class="text-lg font-semibold tracking-tight">{refusal.title}</h1>
-      <p class="text-sm text-pretty text-foreground-alt">{refusal.body}</p>
-      <p class="text-sm text-pretty text-foreground-alt">{refusal.advice}</p>
+      <p class="text-sm text-pretty text-neutral-30">{refusal.body}</p>
+      <p class="text-sm text-pretty text-neutral-30">{refusal.advice}</p>
 
       <!--
         The path is shown, not acted on, and there is no button on this screen. That
@@ -90,7 +90,7 @@
         class="grid w-full justify-items-center gap-y-2 rounded-lg border border-dark-10 bg-background-alt px-3 py-2 text-left"
       >
         <span class="text-xs text-muted-foreground">Database file</span>
-        <code class="font-mono text-xs break-all text-foreground-alt select-all">{refusal.path}</code>
+        <code class="font-mono text-xs break-all text-neutral-30 select-all">{refusal.path}</code>
       </div>
 
       <p class="text-xs text-muted-foreground">

@@ -97,9 +97,9 @@
   }
 </script>
 
-<div class="mx-auto h-full grid grid-rows-[repeat(2,fit-content(100%))_minmax(0,1fr)] gap-y-6 max-w-4xl">
+<div class="mx-auto grid h-full max-w-7xl grid-rows-[repeat(2,fit-content(100%))_minmax(0,1fr)] gap-y-6">
   <header class="flex items-center justify-between">
-    <h1 class="text-3xl font-bold text-foreground">Notes</h1>
+    <h1 class="text-4xl font-bold text-neutral-20">Notes</h1>
   </header>
 
   <section class="flex items-center gap-3">
@@ -113,13 +113,13 @@
 
   <section class="w-full h-full relative min-h-0 overflow-y-auto">
     {#if notes.loading}
-      <div class="grid h-full place-content-center text-foreground-alt">Loading...</div>
+      <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
     {:else if notes.list.length === 0}
-      <div class="grid h-full place-content-center text-foreground-alt">
+      <div class="grid h-full place-content-center text-neutral-30">
         {filterCategory ? 'No notes in this category' : 'No notes saved yet. Add one!'}
       </div>
     {:else if filtered.length === 0}
-      <div class="grid h-full place-content-center text-foreground-alt">No results found</div>
+      <div class="grid h-full place-content-center text-neutral-30">No results found</div>
     {:else}
       <div class="flex flex-col gap-3">
         {#each filtered as entry (entry.id)}
@@ -135,7 +135,7 @@
     {/if}
   </section>
 
-  <footer class="sticky w-full bottom-0 left-0 right-0 max-w-4xl mx-auto">
+  <footer class="sticky right-0 bottom-0 left-0 mx-auto w-full">
     <Button onclick={openAdd} class="flex gap-x-2">
       <Icon name="add" size={20} />
       Add note
