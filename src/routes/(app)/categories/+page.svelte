@@ -2,6 +2,7 @@
   import { toast } from 'svelte-sonner'
   import { useAuth } from '$lib/auth.svelte'
   import Icon from '@/components/icon.svelte'
+  import Input from '@/components/input.svelte'
   import Alert from '@/components/alert.svelte'
   import Button from '@/components/button.svelte'
   import { useCategories } from '$lib/category.svelte'
@@ -13,12 +14,20 @@
   const auth = useAuth()
   const categories = useCategories()
 
+  let query = $state('')
   let deleting = $state(false)
   let deleteTargetId = $state('')
   let showAddModal = $state(false)
   let showUpdateModal = $state(false)
   let showDeleteAlert = $state(false)
   let updatingEntry = $state<EntryCategoryProps | null>(null)
+
+  const searchTerm = $derived(query.trim().toLocaleLowerCase())
+  const filtered = $derived(
+    searchTerm
+      ? categories.list.filter((entry) => entry.name.toLocaleLowerCase().includes(searchTerm))
+      : categories.list,
+  )
 
   $effect(() => {
     if (auth.isUnlocked) {
@@ -66,29 +75,37 @@
   }
 </script>
 
-<div class="mx-auto h-full grid grid-rows-[fit-content(100%)_minmax(0,1fr)] gap-y-6 max-w-4xl">
+<div class="mx-auto grid h-full max-w-7xl grid-rows-[repeat(2,fit-content(100%))_minmax(0,1fr)] gap-y-6">
   <header class="flex items-center justify-between">
-    <h1 class="text-3xl font-bold text-foreground">Categories</h1>
+    <h1 class="text-4xl font-bold text-neutral-20">Categories</h1>
   </header>
+
+  <section class="flex items-center gap-3">
+    <div class="min-w-0 flex-1">
+      <Input bind:value={query} placeholder="Search by category name" />
+    </div>
+  </section>
 
   <section class="w-full h-full relative min-h-0 overflow-y-auto">
     {#if categories.loading}
-      <div class="grid h-full place-content-center text-foreground-alt">Loading...</div>
+      <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
     {:else if categories.list.length === 0}
-      <div class="grid text-center h-full place-content-center text-foreground-alt">
+      <div class="grid text-center h-full place-content-center text-neutral-30">
         <p>No categories yet.</p>
         <p>Create one to organize your passwords!</p>
       </div>
+    {:else if filtered.length === 0}
+      <div class="grid h-full place-content-center text-neutral-30">No results found</div>
     {:else}
       <div class="flex flex-col gap-3">
-        {#each categories.list as entry (entry.id)}
+        {#each filtered as entry (entry.id)}
           <CategoryCard {entry} onupdate={openUpdate} ondelete={confirmDelete} />
         {/each}
       </div>
     {/if}
   </section>
 
-  <footer class="sticky w-full bottom-0 left-0 right-0 max-w-4xl mx-auto">
+  <footer class="sticky right-0 bottom-0 left-0 mx-auto w-full">
     <Button onclick={openAdd} class="flex gap-x-2">
       <Icon name="add" size={20} />
       Add category
