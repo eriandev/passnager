@@ -67,26 +67,24 @@
   }
 </script>
 
-<article
-  class="flex items-center gap-x-4 rounded-card border-border-card bg-background-alt p-4 transition-colors hover:bg-muted"
->
+<article class="flex items-center gap-x-4 rounded-xl bg-neutral-100 p-4 transition-colors hover:bg-neutral-95">
   <section
-    class="text-md flex size-10 items-center justify-center rounded-lg font-mono leading-none font-semibold uppercase select-none"
+    class="text-md flex size-10 items-center justify-center rounded-xl font-mono leading-none font-semibold uppercase select-none"
     style={avatarStyle}
   >
     {initial}
   </section>
 
   <section class="grid min-w-0 flex-1">
-    <span class="truncate text-sm font-medium text-foreground">
+    <span class="truncate text-sm text-neutral-10 font-semibold">
       {getDomain(entry.url)}
     </span>
-    <span class="truncate text-xs text-foreground-alt">
+    <span class="truncate text-xs text-neutral-30">
       {entry.username}
     </span>
   </section>
 
-  <section class="hidden items-center text-muted-foreground sm:flex">
+  <section class="hidden items-center text-neutral-10 sm:flex">
     <span class="text-xs tracking-widest">••••••••••</span>
   </section>
 

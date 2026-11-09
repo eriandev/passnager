@@ -32,9 +32,7 @@
   }
 </script>
 
-<article
-  class="flex items-center gap-x-4 rounded-card border-border-card bg-background-alt p-4 transition-colors hover:bg-muted"
->
+<article class="flex items-center gap-x-4 rounded-xl bg-neutral-100 p-4 transition-colors hover:bg-neutral-95">
   <section class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
     <Icon name="note" size={20} style="color:{entry.color ?? NOTE_DEFAULT_COLOR}" />
   </section>
@@ -43,7 +41,7 @@
     <div class="flex items-center gap-x-2">
       <span class="truncate text-sm font-medium text-foreground">{entry.title}</span>
       {#if category}
-        <span class="shrink-0 text-xs text-foreground-alt">
+        <span class="shrink-0 text-xs text-neutral-30">
           {categoryLabel(category)}
         </span>
       {/if}
