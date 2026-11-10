@@ -22,6 +22,10 @@ export interface AlertProps {
     action?: () => void
   }>
 }
+export interface BadgeProps {
+  label: string
+  variant?: 'default' | 'primary' | 'secondary'
+}
 export type ButtonProps = ButtonRootProps & {
   variant?: 'primary' | 'secondary' | 'danger' | 'inverted' | 'outlined' | 'ghost'
 }
