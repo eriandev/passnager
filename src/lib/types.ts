@@ -1,5 +1,33 @@
 import type { RouteId } from '$app/types'
 
+export interface AppInfo {
+  name: string
+  version: string
+  tauriVersion: string
+  target: AppTargetInfo
+  runtime: AppRuntimeInfo
+}
+export interface AppTargetInfo {
+  os: string
+  arch: string
+  debug: boolean
+  triple: string
+  family: string
+  pointerWidth: number
+}
+export interface AppRuntimeInfo {
+  rustc: string
+  sqlite: string
+  crypto: CryptoInfo
+}
+export interface CryptoInfo {
+  kdf: string
+  cipher: string
+  argon2: string
+  aesGcm: string
+  provider: string
+  libsodium: string | null
+}
 export interface EntryProps {
   id: string
   createdAt: string

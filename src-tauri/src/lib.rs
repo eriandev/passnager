@@ -65,8 +65,7 @@ pub fn run() {
             commands::notes::update_note,
             commands::notes::delete_note,
             commands::notes::decrypt_note_by_id,
-            commands::settings::get_app_name,
-            commands::settings::get_app_version,
+            commands::settings::get_app_info,
             commands::vault::vault_status,
         ])
         .run(tauri::generate_context!())
