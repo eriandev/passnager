@@ -3,6 +3,7 @@ declare module 'virtual:usesvelte/inline-svg' {
   /** Names of the svgs of the icons directory, typed by the inlineSvg vite plugin */
   export type IconName =
     | 'add'
+    | 'admin-panel-settings'
     | 'check'
     | 'chevron-left'
     | 'chevron-right'
@@ -16,6 +17,7 @@ declare module 'virtual:usesvelte/inline-svg' {
     | 'key'
     | 'lock'
     | 'lock-open'
+    | 'lock-reset'
     | 'logo'
     | 'more-horizontal'
     | 'more-vertical'
@@ -27,6 +29,7 @@ declare module 'virtual:usesvelte/inline-svg' {
     | 'trash'
     | 'tune'
     | 'unfold-more'
+    | 'verified'
     | 'visibility'
     | 'visibility-off'
     | 'warning'
