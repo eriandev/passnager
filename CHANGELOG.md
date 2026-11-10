@@ -1,5 +1,49 @@
 # Changelog
 
+## [0.4.0](https://github.com/eriandev/passnager/compare/v0.3.3...v0.4.0) (2026-11-10)
+
+### ✨ Features
+
+- `app-info` provide more info about the app ([b3efaad](https://github.com/eriandev/passnager/commit/b3efaad389bc12ff5b15206f6f18e9e3bc8d7bdb))
+- add category search ([3b046bd](https://github.com/eriandev/passnager/commit/3b046bd47b1654021ef62a557c8719658bbee3e4))
+- add settings page ([eb95e41](https://github.com/eriandev/passnager/commit/eb95e41770724a80d28ccb241e1a43d0411b66e4))
+- **db:** report the vault state instead of aborting on an old schema ([4060934](https://github.com/eriandev/passnager/commit/4060934da525056ccc33c5707afd17677cdc4912))
+- **frontend:** route the vault states the backend reports ([debab80](https://github.com/eriandev/passnager/commit/debab80d9b0dd382a8e0fe50ac2689c37b55c8a7))
+- get app info when the app starts up ([aefbf57](https://github.com/eriandev/passnager/commit/aefbf570bf6c108e064d3596c00a7e2014446394))
+- **ui:** add `badge` component ([7dbebf7](https://github.com/eriandev/passnager/commit/7dbebf793f4df8c43ecabbac98ad58d79f0800aa))
+- **ui:** update button style ([5b864dc](https://github.com/eriandev/passnager/commit/5b864dcb3c4cf3da7359130f79bcec1f5de6b4fd))
+- **ui:** update inputs style ([cc67882](https://github.com/eriandev/passnager/commit/cc67882d18d6855d7036f0438cdec1cbaebd4f47))
+- **ui:** update settings page style ([0c41a20](https://github.com/eriandev/passnager/commit/0c41a20878b94e8821687b37a9eba4b5ec41df1a))
+- **ui:** update setup & unlock pages style ([57711d4](https://github.com/eriandev/passnager/commit/57711d411d85cd7a666f00940e52d7e0eb5c1927))
+- **ui:** update sidebar style ([2f0000b](https://github.com/eriandev/passnager/commit/2f0000b8c3ea072a2c7e00b396d16992b7a47912))
+- **ui:** update style guide ([68eefdb](https://github.com/eriandev/passnager/commit/68eefdb1176d14d1b8cabd3d8888b86dd762606f))
+
+### 🐛 Bug Fixes
+
+- correct input placeholder ([d8ddae9](https://github.com/eriandev/passnager/commit/d8ddae998d4958f430a8bf332fe7fcd7f68fa2fd))
+- **modal:** remove title & separator when title is not provided ([424b51d](https://github.com/eriandev/passnager/commit/424b51dc4abecfa71b8d8c6247f76ee3e6e22d1d))
+- **ui:** correct cards style ([11c1ab5](https://github.com/eriandev/passnager/commit/11c1ab5d28f68217f2a8cbbb9caf3f9e26e274f6))
+- **ui:** correct pages style ([2758396](https://github.com/eriandev/passnager/commit/2758396718355a844a0da4ae51f110f8fc66493e))
+- **ui:** correct the alert & modals components style ([7d17a5b](https://github.com/eriandev/passnager/commit/7d17a5ba721c98e3d7f0b46e436df511ca0f684b))
+- **ui:** correct the color-picker component style ([1e7842e](https://github.com/eriandev/passnager/commit/1e7842e9ab77994844816482ff478dd049647f2a))
+- **ui:** correct the select component style ([710de65](https://github.com/eriandev/passnager/commit/710de6561767cf72554d9360e7e2d5885f7af019))
+- **ui:** correct the textarea component style ([04e126c](https://github.com/eriandev/passnager/commit/04e126c38a63b2a13598129ca68013ea01e0290f))
+
+### 🚜 Code Refactoring
+
+- **db:** give the vault a schema version and a migration runner ([d2b3170](https://github.com/eriandev/passnager/commit/d2b3170aece9af847db71435e620eab99d8e1c9a))
+- use 'update' instead of 'edit' ([15f2e50](https://github.com/eriandev/passnager/commit/15f2e5068f915fdbedb7b87133a581b158c342a8))
+- use `size` Icon property instead of size class ([9c17668](https://github.com/eriandev/passnager/commit/9c1766895768bd01ce6cf0584b06d6dab3aed9d4))
+- use local SVGs as icons ([6263ead](https://github.com/eriandev/passnager/commit/6263ead982b005569a706cef431477c3617d55cd))
+
+### ⚙️ Continuous Integration
+
+- pin actions to commit SHAs ([15d4ba1](https://github.com/eriandev/passnager/commit/15d4ba1ce9c6f70dcc2a0cf831e235f6cd04c146))
+
+### Miscellaneous Tasks
+
+- **deps:** update dev dependencies ([1fe0a88](https://github.com/eriandev/passnager/commit/1fe0a88a894dcaddb9964ddf2b8b44c7ffae355a))
+
 ## [0.3.3](https://github.com/eriandev/passnager/compare/v0.3.2...v0.3.3) (2026-10-03)
 
 ### 🐛 Bug Fixes
