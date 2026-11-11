@@ -9,7 +9,7 @@
   {title}
   type="button"
   class={[
-    'rounded-lg p-2 text-muted-foreground',
+    'text-muted-foreground rounded-lg p-2',
     danger ? 'hover:bg-destructive/15 hover:text-destructive' : 'hover:bg-muted hover:text-foreground',
   ]}
   onclick={action}

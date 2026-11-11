@@ -15,7 +15,7 @@
     >
       {#if title}
         <AlertDialog.Title
-          class="flex w-full text-neutral-10 items-center justify-center text-xl font-semibold tracking-tight"
+          class="flex w-full items-center justify-center text-xl font-semibold tracking-tight text-neutral-10"
         >
           {title}
         </AlertDialog.Title>

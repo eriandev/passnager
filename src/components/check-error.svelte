@@ -9,7 +9,7 @@
   <section class="flex w-full max-w-md flex-col items-center gap-4 text-center">
     <Icon name="warning" size={32} class="text-neutral-30" />
     <h1 class="text-lg font-semibold tracking-tight">Could not read your vault</h1>
-    <p class="text-neutral-30 text-sm">
+    <p class="text-sm text-neutral-30">
       Passnager could not open its database, so it cannot tell whether a vault exists. Nothing has been changed. This
       usually clears on its own — if it does not, check that the database file is readable and not held by another copy
       of the app.

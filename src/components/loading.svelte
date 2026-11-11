@@ -6,7 +6,7 @@
 <Motion let:motion initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
   <div use:motion class="rounded-2xl p-8">
     <div class="text-center">
-      <div class="relative size-24 mx-auto">
+      <div class="relative mx-auto size-24">
         <Motion let:motion animate={{ rotate: 360 }} transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}>
           <div
             use:motion
@@ -37,7 +37,7 @@
         >
           <div
             use:motion
-            class="absolute inset-6 rounded-full bg-linear-to-br from-primary to-secondary flex items-center justify-center"
+            class="absolute inset-6 flex items-center justify-center rounded-full bg-linear-to-br from-primary to-secondary"
           >
             <Motion
               animate={{ rotate: [0, 10, -10, 0] }}

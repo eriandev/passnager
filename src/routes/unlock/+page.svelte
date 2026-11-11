@@ -42,7 +42,7 @@
   <article
     class="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-neutral-90 bg-neutral-100 px-2 py-4 shadow-lg"
   >
-    <form class="p-4 grid gap-y-8" onsubmit={handleSubmit}>
+    <form class="grid gap-y-8 p-4" onsubmit={handleSubmit}>
       <header class="grid justify-center gap-y-1">
         <Logo size={64} name={appInfo.name} orientation="vertical" />
         <p class="text-sm text-neutral-30">Enter your master password to unlock</p>

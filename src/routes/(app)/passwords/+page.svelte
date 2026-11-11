@@ -115,7 +115,7 @@
     </div>
   </section>
 
-  <section class="w-full h-full relative min-h-0 overflow-y-auto">
+  <section class="relative h-full min-h-0 w-full overflow-y-auto">
     {#if passwords.loading}
       <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
     {:else if passwords.list.length === 0}

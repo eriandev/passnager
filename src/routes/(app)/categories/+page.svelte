@@ -86,11 +86,11 @@
     </div>
   </section>
 
-  <section class="w-full h-full relative min-h-0 overflow-y-auto">
+  <section class="relative h-full min-h-0 w-full overflow-y-auto">
     {#if categories.loading}
       <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
     {:else if categories.list.length === 0}
-      <div class="grid text-center h-full place-content-center text-neutral-30">
+      <div class="grid h-full place-content-center text-center text-neutral-30">
         <p>No categories yet.</p>
         <p>Create one to organize your passwords!</p>
       </div>

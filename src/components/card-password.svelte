@@ -76,7 +76,7 @@
   </section>
 
   <section class="grid min-w-0 flex-1">
-    <span class="truncate text-sm text-neutral-10 font-semibold">
+    <span class="truncate text-sm font-semibold text-neutral-10">
       {getDomain(entry.url)}
     </span>
     <span class="truncate text-xs text-neutral-30">

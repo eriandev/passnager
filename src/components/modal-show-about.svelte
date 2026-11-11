@@ -10,7 +10,7 @@
 </script>
 
 <Modal bind:open>
-  <div class="grid gap-y-6 w-full place-items-center p-4">
+  <div class="grid w-full place-items-center gap-y-6 p-4">
     <section class="flex w-full max-w-md flex-col items-center gap-6 text-center">
       <header class="flex flex-col items-center gap-3">
         <Logo size={64} name={appInfo.name} version={appInfo.version} orientation="vertical" />

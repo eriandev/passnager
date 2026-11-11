@@ -87,13 +87,13 @@
         session and there is no session here.
       -->
       <div
-        class="grid w-full justify-items-center gap-y-2 rounded-lg border border-dark-10 bg-background-alt px-3 py-2 text-left"
+        class="border-dark-10 bg-background-alt grid w-full justify-items-center gap-y-2 rounded-lg border px-3 py-2 text-left"
       >
-        <span class="text-xs text-muted-foreground">Database file</span>
+        <span class="text-muted-foreground text-xs">Database file</span>
         <code class="font-mono text-xs break-all text-neutral-30 select-all">{refusal.path}</code>
       </div>
 
-      <p class="text-xs text-muted-foreground">
+      <p class="text-muted-foreground text-xs">
         Do not delete or move this file. Passnager cannot recover a vault it no longer has.
       </p>
     </section>

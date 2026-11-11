@@ -33,13 +33,13 @@
 </script>
 
 <article class="flex items-center gap-x-4 rounded-xl bg-neutral-100 p-4 transition-colors hover:bg-neutral-95">
-  <section class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+  <section class="bg-muted flex size-10 shrink-0 items-center justify-center rounded-lg">
     <Icon name="note" size={20} style="color:{entry.color ?? NOTE_DEFAULT_COLOR}" />
   </section>
 
   <section class="min-w-0 flex-1">
     <div class="flex items-center gap-x-2">
-      <span class="truncate text-sm font-medium text-foreground">{entry.title}</span>
+      <span class="text-foreground truncate text-sm font-medium">{entry.title}</span>
       {#if category}
         <span class="shrink-0 text-xs text-neutral-30">
           {categoryLabel(category)}

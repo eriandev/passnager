@@ -32,7 +32,7 @@
 {#if auth.configuredError}
   <CheckError message={auth.configuredError} onretry={handleRetry} />
 {:else}
-  <main class="w-full h-screen grid place-items-center">
+  <main class="grid h-screen w-full place-items-center">
     <Loading />
   </main>
 {/if}
