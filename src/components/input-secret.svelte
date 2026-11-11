@@ -2,9 +2,9 @@
   import { Toggle } from 'bits-ui'
   import Icon from '@/components/icon.svelte'
   import Input from '@/components/input.svelte'
-  import type { PasswordInputProps } from '@/components/types'
+  import type { SecretInputProps } from '@/components/types'
 
-  let { value = $bindable(), ...restProps }: PasswordInputProps = $props()
+  let { value = $bindable(), ...restProps }: SecretInputProps = $props()
   let isUnlocked = $state(false)
   let type = $derived(isUnlocked ? 'text' : 'password')
 </script>

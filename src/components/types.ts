@@ -110,7 +110,7 @@ export interface ModalUpdateMasterPasswordProps {
   open: boolean
   onchange: (oldPassword: string, newPassword: string) => Promise<boolean>
 }
-export type PasswordInputProps = Omit<InputProps, 'rightSlot'>
+export type SecretInputProps = Omit<InputProps, 'rightSlot'>
 export interface SelectProps {
   id?: string
   /**

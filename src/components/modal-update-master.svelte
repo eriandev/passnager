@@ -3,7 +3,7 @@
   import { AlertDialog } from 'bits-ui'
   import Modal from '@/components/modal.svelte'
   import { PASSWORD_MIN_CHARS } from '$lib/consts'
-  import PasswordInput from '@/components/password-input.svelte'
+  import SecretInput from '@/components/input-secret.svelte'
   import type { ModalUpdateMasterPasswordProps } from '@/components/types'
 
   let { open = $bindable(false), onchange }: ModalUpdateMasterPasswordProps = $props()
@@ -65,12 +65,12 @@
     <section class="flex flex-col gap-y-4 text-sm font-medium text-neutral-10">
       <div class="grid gap-y-1">
         <label for="change-pass-current">Current password</label>
-        <PasswordInput id="change-pass-current" autocomplete="off" bind:value={formOld} disabled={submitting} />
+        <SecretInput id="change-pass-current" autocomplete="off" bind:value={formOld} disabled={submitting} />
       </div>
 
       <div class="grid gap-y-1">
         <label for="change-pass-new">New password</label>
-        <PasswordInput
+        <SecretInput
           id="change-pass-new"
           autocomplete="off"
           bind:value={formNew}
@@ -81,7 +81,7 @@
 
       <div class="grid gap-y-1">
         <label for="change-pass-confirm">Confirm new password</label>
-        <PasswordInput
+        <SecretInput
           id="change-pass-confirm"
           autocomplete="off"
           bind:value={formConfirm}

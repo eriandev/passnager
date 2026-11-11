@@ -6,7 +6,7 @@
   import { useAppInfo } from '$lib/app-info.svelte'
   import { PASSWORD_MIN_CHARS } from '@/lib/consts'
   import { useNavigation } from '$lib/navigation.svelte'
-  import PasswordInput from '@/components/password-input.svelte'
+  import SecretInput from '@/components/input-secret.svelte'
 
   const auth = useAuth()
   const appInfo = useAppInfo()
@@ -61,7 +61,7 @@
 
       <section class="grid gap-y-4">
         <div class="flex flex-col items-start gap-y-3">
-          <PasswordInput
+          <SecretInput
             id="new-password"
             autocomplete="off"
             bind:value={password}
@@ -69,7 +69,7 @@
             disabled={loading}
           />
 
-          <PasswordInput
+          <SecretInput
             autocomplete="off"
             id="confirm-new-password"
             bind:value={confirmPassword}

@@ -5,7 +5,7 @@
   import Button from '@/components/button.svelte'
   import { useAppInfo } from '$lib/app-info.svelte'
   import { useNavigation } from '$lib/navigation.svelte'
-  import PasswordInput from '@/components/password-input.svelte'
+  import SecretInput from '@/components/input-secret.svelte'
 
   const auth = useAuth()
   const appInfo = useAppInfo()
@@ -49,7 +49,7 @@
       </header>
 
       <section class="grid gap-y-4">
-        <PasswordInput
+        <SecretInput
           id="password"
           autocomplete="off"
           bind:value={password}
