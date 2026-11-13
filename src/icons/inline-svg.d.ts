@@ -23,6 +23,7 @@ declare module 'virtual:usesvelte/inline-svg' {
     | 'more-vertical'
     | 'note'
     | 'open-in-new'
+    | 'person'
     | 'search'
     | 'settings'
     | 'shield'

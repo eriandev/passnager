@@ -4,11 +4,12 @@
   import { useAuth } from '$lib/auth.svelte'
   import Icon from '@/components/icon.svelte'
   import Alert from '@/components/alert.svelte'
+  import Badge from '@/components/badge.svelte'
   import Button from '@/components/button.svelte'
   import Select from '@/components/select.svelte'
   import { usePasswords } from '$lib/password.svelte'
+  import CardSecret from '@/components/card-secret.svelte'
   import SearchInput from '@/components/input-search.svelte'
-  import CardPassword from '@/components/card-password.svelte'
   import ModalAddPass from '@/components/modal-add-pass.svelte'
   import ModalUpdatePass from '@/components/modal-update-pass.svelte'
   import { categoryLabel, useCategories } from '$lib/category.svelte'
@@ -27,6 +28,7 @@
   let filterCategory = $state<string | null>(null)
   let updatingEntry = $state<EntryPasswordProps | null>(null)
 
+  const listLength = $derived(passwords.list.length)
   const searchTerm = $derived(query.trim().toLocaleLowerCase())
   const categoryItems = $derived([
     { label: 'All categories', value: '' },
@@ -41,6 +43,12 @@
         )
       : passwords.list,
   )
+  const feedbackMessage = $derived.by(() => {
+    if (passwords.loading) return 'Loading...'
+    if (passwords.list.length === 0)
+      return filterCategory ? 'No passwords in this category' : 'No passwords saved yet. Add one!'
+    if (filtered.length === 0) return 'No results found'
+  })
 
   $effect(() => {
     if (auth.isUnlocked) {
@@ -67,13 +75,22 @@
     showDeleteAlert = true
   }
 
-  async function handleCopy(id: string) {
+  async function handleCopySecret(id: string) {
     try {
       const decrypted = await passwords.decrypt(id)
       await invoke('copy_to_clipboard', { text: decrypted })
       toast.success('Password copied to clipboard')
     } catch {
       toast.error('Failed to copy password')
+    }
+  }
+
+  async function handleCopyUsername(username: string) {
+    try {
+      await invoke('copy_to_clipboard', { text: username })
+      toast.success('Username copied to clipboard')
+    } catch {
+      toast.error('Failed to copy username')
     }
   }
 
@@ -101,9 +118,14 @@
   }
 </script>
 
-<div class="mx-auto grid h-full max-w-7xl grid-rows-[repeat(2,fit-content(100%))_minmax(0,1fr)] gap-y-6">
+<div class="relative mx-auto flex min-h-full max-w-7xl flex-col gap-y-6">
   <header class="flex items-center justify-between">
-    <h1 class="text-4xl font-bold text-neutral-20">Passwords</h1>
+    <div class="flex items-center gap-x-3">
+      <h1 class="text-4xl font-bold text-neutral-20">Passwords</h1>
+      {#if passwords.list.length > 0}
+        <Badge variant="primary" shape="round" label="{passwords.list.length} item{listLength > 1 ? 's' : ''}" />
+      {/if}
+    </div>
   </header>
 
   <section class="flex items-center gap-3">
@@ -115,31 +137,26 @@
     </div>
   </section>
 
-  <section class="relative h-full min-h-0 w-full overflow-y-auto">
-    {#if passwords.loading}
-      <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
-    {:else if passwords.list.length === 0}
-      <div class="grid h-full place-content-center text-neutral-30">
-        {filterCategory ? 'No passwords in this category' : 'No passwords saved yet. Add one!'}
-      </div>
-    {:else if filtered.length === 0}
-      <div class="grid h-full place-content-center text-neutral-30">No results found</div>
+  <section class={['relative mb-5 w-full flex-1', { 'grid place-items-center': Boolean(feedbackMessage) }]}>
+    {#if feedbackMessage}
+      <div class="grid h-full place-content-center text-neutral-30">{feedbackMessage}</div>
     {:else}
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-y-2">
         {#each filtered as entry (entry.id)}
-          <CardPassword
+          <CardSecret
             {entry}
-            oncopy={handleCopy}
             onupdate={openUpdate}
             ondelete={confirmDelete}
             categories={categories.list}
+            oncopysecret={handleCopySecret}
+            oncopyusername={handleCopyUsername}
           />
         {/each}
       </div>
     {/if}
   </section>
 
-  <footer class="sticky right-0 bottom-0 left-0 mx-auto w-full">
+  <footer class="sticky bottom-2 z-30 mx-auto w-full">
     <Button onclick={openAdd} class="flex gap-x-2">
       <Icon name="add" size={20} />
       Add password

@@ -24,6 +24,7 @@ export interface AlertProps {
 }
 export interface BadgeProps {
   label: string
+  shape?: 'square' | 'round'
   variant?: 'default' | 'primary' | 'secondary'
 }
 export type ButtonProps = ButtonRootProps & {
