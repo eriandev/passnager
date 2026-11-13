@@ -32,7 +32,7 @@ export type ButtonProps = ButtonRootProps & {
 export interface CardAction {
   title: string
   icon: IconName
-  danger?: boolean
+  style?: 'default' | 'shiny' | 'danger'
   action?: () => void
 }
 export interface CardProps<T> {
@@ -40,9 +40,10 @@ export interface CardProps<T> {
   onupdate: (entry: T) => void
   ondelete: (id: string) => void
 }
-export interface CardPasswordProps extends CardProps<EntryPasswordProps> {
+export interface CardSecretProps extends CardProps<EntryPasswordProps> {
   categories: EntryCategoryProps[]
-  oncopy: (id: string) => Promise<void>
+  oncopysecret: (id: string) => Promise<void>
+  oncopyusername: (username: string) => Promise<void>
 }
 export interface CardNoteProps extends CardProps<EntryNoteProps> {
   categories: EntryCategoryProps[]
