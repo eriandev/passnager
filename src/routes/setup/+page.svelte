@@ -65,6 +65,7 @@
             id="new-password"
             autocomplete="off"
             bind:value={password}
+            containerClass="bg-neutral-110"
             placeholder="At least {PASSWORD_MIN_CHARS} characters"
             disabled={loading}
           />
@@ -73,6 +74,7 @@
             autocomplete="off"
             id="confirm-new-password"
             bind:value={confirmPassword}
+            containerClass="bg-neutral-110"
             placeholder="Repeat the password"
             disabled={loading}
           />

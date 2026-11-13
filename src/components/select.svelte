@@ -3,7 +3,7 @@
   import Icon from '@/components/icon.svelte'
   import type { SelectProps } from '@/components/types'
 
-  let { id, placeholder, items = [], value = null, icon, onValueChange }: SelectProps = $props()
+  const { id, placeholder, items = [], value = null, icon, onValueChange }: SelectProps = $props()
 
   // Writable derived so the trigger label updates even when the parent only
   // listens to `onValueChange` and does not pass `value` back in. An update to
@@ -29,7 +29,7 @@
   <Select.Trigger
     {id}
     aria-label={id ?? placeholder}
-    class="inline-flex h-12.5 w-full items-center rounded-xl border border-neutral-90 bg-neutral-110 px-2.75 text-sm transition-colors duration-150 placeholder:text-neutral-40"
+    class="inline-flex min-h-12 w-full items-center rounded-xl bg-neutral-95 px-2.75 text-sm transition-colors duration-150 placeholder:text-neutral-40"
   >
     {@render icon?.()}
     {selectedLabel}
@@ -40,7 +40,7 @@
     <Select.Content
       {id}
       sideOffset={10}
-      class="focus-override shadow-popover z-50 max-h-(--bits-select-content-available-height) w-(--bits-select-anchor-width) min-w-(--bits-select-anchor-width) rounded-xl border border-neutral-90 bg-neutral-110 outline-hidden select-none data-[side=bottom]:translate-y-1 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:-translate-x-1 data-[side=left]:slide-in-from-right-2 data-[side=right]:translate-x-1 data-[side=right]:slide-in-from-left-2 data-[side=top]:-translate-y-1 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+      class="z-50 max-h-(--bits-select-content-available-height) w-(--bits-select-anchor-width) min-w-(--bits-select-anchor-width) rounded-xl border border-neutral-90 bg-neutral-110 outline-hidden select-none data-[side=bottom]:translate-y-1 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:-translate-x-1 data-[side=left]:slide-in-from-right-2 data-[side=right]:translate-x-1 data-[side=right]:slide-in-from-left-2 data-[side=top]:-translate-y-1 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
     >
       <Select.ScrollUpButton class="flex w-full items-center justify-center py-1">
         <Icon name="double-arrow-up" size={12} />

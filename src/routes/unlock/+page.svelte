@@ -53,6 +53,7 @@
           id="password"
           autocomplete="off"
           bind:value={password}
+          containerClass="bg-neutral-110"
           placeholder="Master password"
           disabled={loading}
         />

@@ -61,6 +61,7 @@ export interface IconProps extends SVGAttributes<SVGSVGElement> {
 export interface InputProps extends HTMLInputAttributes {
   leftSlot?: Snippet
   rightSlot?: Snippet
+  containerClass?: HTMLInputAttributes['class']
 }
 export interface LogoProps {
   name?: string

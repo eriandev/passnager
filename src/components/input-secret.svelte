@@ -6,21 +6,20 @@
 
   let { value = $bindable(), ...restProps }: SecretInputProps = $props()
   let isUnlocked = $state(false)
-  let type = $derived(isUnlocked ? 'text' : 'password')
+  const type = $derived(isUnlocked ? 'text' : 'password')
+  const iconName = $derived(isUnlocked ? 'lock-open' : 'lock')
 </script>
 
 <Input bind:value {...restProps} {type}>
   {#snippet rightSlot()}
-    <Toggle.Root
-      aria-label="toggle password visibility"
-      class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-all duration-150 hover:bg-neutral-100 active:scale-[0.98] active:bg-neutral-90 data-[state=off]:text-neutral-10 data-[state=on]:bg-neutral-100 data-[state=on]:text-neutral-10 active:data-[state=on]:bg-neutral-90"
-      bind:pressed={isUnlocked}
-    >
-      {#if isUnlocked}
-        <Icon name="lock-open" size={24} />
-      {:else}
-        <Icon name="lock" size={24} class="text-neutral-30" />
-      {/if}
-    </Toggle.Root>
+    <div class="pr-1">
+      <Toggle.Root
+        aria-label="toggle visibility of the secret"
+        class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-all duration-150 hover:bg-neutral-100 active:scale-[0.98] active:bg-neutral-90 data-[state=off]:text-neutral-10 data-[state=on]:bg-neutral-100 data-[state=on]:text-neutral-10 active:data-[state=on]:bg-neutral-90"
+        bind:pressed={isUnlocked}
+      >
+        <Icon name={iconName} size={24} class={{ 'text-neutral-30': !isUnlocked }} />
+      </Toggle.Root>
+    </div>
   {/snippet}
 </Input>
