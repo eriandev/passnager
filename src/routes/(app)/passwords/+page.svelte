@@ -3,11 +3,11 @@
   import { invoke } from '@tauri-apps/api/core'
   import { useAuth } from '$lib/auth.svelte'
   import Icon from '@/components/icon.svelte'
-  import Input from '@/components/input.svelte'
   import Alert from '@/components/alert.svelte'
   import Button from '@/components/button.svelte'
   import Select from '@/components/select.svelte'
   import { usePasswords } from '$lib/password.svelte'
+  import SearchInput from '@/components/input-search.svelte'
   import CardPassword from '@/components/card-password.svelte'
   import ModalAddPass from '@/components/modal-add-pass.svelte'
   import ModalUpdatePass from '@/components/modal-update-pass.svelte'
@@ -108,7 +108,7 @@
 
   <section class="flex items-center gap-3">
     <div class="min-w-0 flex-1">
-      <Input bind:value={query} placeholder="Search by username or URL" />
+      <SearchInput bind:value={query} placeholder="Search by username or URL" />
     </div>
     <div class="w-52 shrink-0">
       <Select items={categoryItems} placeholder="All categories" onValueChange={(v) => (filterCategory = v)} />
