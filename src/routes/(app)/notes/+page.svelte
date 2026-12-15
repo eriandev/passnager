@@ -8,6 +8,7 @@
   import Button from '#/components/button.svelte'
   import Select from '#/components/select.svelte'
   import CardNote from '#/components/card-note.svelte'
+  import SearchInput from '#/components/input-search.svelte'
   import ModalAddNote from '#/components/modal-add-note.svelte'
   import ModalUpdateNote from '#/components/modal-update-note.svelte'
   import { categoryLabel, useCategories } from '#lib/category.svelte.ts'
@@ -34,6 +35,11 @@
   const filtered = $derived(
     searchTerm ? notes.list.filter((entry) => entry.title.toLocaleLowerCase().includes(searchTerm)) : notes.list,
   )
+  const feedbackMessage = $derived.by(() => {
+    if (notes.loading) return 'Loading...'
+    if (notes.list.length === 0) return filterCategory ? 'No notes in this category' : 'No notes saved yet. Add one!'
+    if (filtered.length === 0) return 'No results found'
+  })
 
   $effect(() => {
     if (auth.isUnlocked) {
@@ -96,31 +102,25 @@
   }
 </script>
 
-<div class="mx-auto grid h-full max-w-7xl grid-rows-[repeat(2,fit-content(100%))_minmax(0,1fr)] gap-y-6">
+<div class="relative mx-auto flex min-h-full max-w-7xl flex-col gap-y-6">
   <header class="flex items-center justify-between">
     <h1 class="text-4xl font-bold text-neutral-20">Notes</h1>
   </header>
 
   <section class="flex items-center gap-3">
     <div class="min-w-0 flex-1">
-      <Input bind:value={query} placeholder="Search by title" />
+      <SearchInput bind:value={query} placeholder="Search by title" />
     </div>
     <div class="w-52 shrink-0">
       <Select items={categoryItems} placeholder="All categories" onValueChange={(v) => (filterCategory = v)} />
     </div>
   </section>
 
-  <section class="relative h-full min-h-0 w-full overflow-y-auto">
-    {#if notes.loading}
-      <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
-    {:else if notes.list.length === 0}
-      <div class="grid h-full place-content-center text-neutral-30">
-        {filterCategory ? 'No notes in this category' : 'No notes saved yet. Add one!'}
-      </div>
-    {:else if filtered.length === 0}
-      <div class="grid h-full place-content-center text-neutral-30">No results found</div>
+  <section class={['relative mb-5 w-full flex-1', { 'grid place-items-center': Boolean(feedbackMessage) }]}>
+    {#if feedbackMessage}
+      <div class="grid h-full place-content-center text-neutral-30">{feedbackMessage}</div>
     {:else}
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-y-2">
         {#each filtered as entry (entry.id)}
           <CardNote
             {entry}
@@ -134,7 +134,7 @@
     {/if}
   </section>
 
-  <footer class="sticky right-0 bottom-0 left-0 mx-auto w-full">
+  <footer class="sticky bottom-2 z-30 mx-auto w-full">
     <Button onclick={openAdd} class="flex gap-x-2">
       <Icon name="add" size={20} />
       Add note
