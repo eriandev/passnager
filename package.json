@@ -31,9 +31,9 @@
     "@eslint/js": "10.0.1",
     "@release-it/bumper": "8.0.1",
     "@release-it/conventional-changelog": "12.0.2",
-    "@sveltejs/adapter-static": "3.0.11",
-    "@sveltejs/kit": "2.70.4",
-    "@sveltejs/vite-plugin-svelte": "7.3.0",
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "@tauri-apps/cli": "2.11.4",
@@ -48,7 +48,7 @@
     "prettier-plugin-svelte": "4.1.1",
     "prettier-plugin-tailwindcss": "0.8.1",
     "release-it": "21.1.2",
-    "svelte": "5.57.3",
+    "svelte": "5.61.0",
     "svelte-check": "4.7.8",
     "svelte-motion": "0.12.2",
     "svelte-sonner": "1.2.3",
@@ -56,6 +56,6 @@
     "tailwindcss-animate": "1.0.7",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
-    "vite": "8.3.6"
+    "vite": "8.4.2"
   }
 }
