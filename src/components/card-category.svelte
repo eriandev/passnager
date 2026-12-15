@@ -36,7 +36,7 @@
 
   <section class="flex items-center gap-x-1">
     {#each actions as { icon, title, action }, i (title + i)}
-      <CardAction danger={title === 'Delete'} {icon} {title} {action} />
+      <CardAction style={title === 'Delete' ? 'danger' : 'default'} {icon} {title} {action} />
     {/each}
   </section>
 </article>
