@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import Input from '@/components/input.svelte'
-  import type { SearchInputProps } from '@/components/types'
+  import Icon from '#/components/icon.svelte'
+  import Input from '#/components/input.svelte'
+  import type { SearchInputProps } from '#/components/types.ts'
 
   let { value = $bindable(), class: extraClass, ...restProps }: SearchInputProps = $props()
 </script>

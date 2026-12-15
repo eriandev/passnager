@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { TextareaProps } from '@/components/types'
+  import type { TextareaProps } from '#/components/types.ts'
 
   let { value = $bindable(), class: extraClass, ...restProps }: TextareaProps = $props()
 </script>

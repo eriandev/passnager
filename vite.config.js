@@ -1,4 +1,3 @@
-import path from 'node:path'
 import process from 'node:process'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -27,9 +26,6 @@ export default defineConfig(() => ({
       adapter: adapter({
         fallback: 'index.html',
       }),
-      alias: {
-        '@': path.resolve(import.meta.dirname, './src'),
-      },
     }),
   ],
   ssr: {

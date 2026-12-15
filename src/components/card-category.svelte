@@ -1,8 +1,8 @@
 <script lang="ts">
-  import CardAction from '@/components/card-action.svelte'
-  import { CATEGORY_DEFAULT_COLOR } from '$lib/consts'
-  import type { CardProps } from '@/components/types'
-  import type { EntryCategoryProps } from '$lib/types'
+  import CardAction from '#/components/card-action.svelte'
+  import { CATEGORY_DEFAULT_COLOR } from '#lib/consts.ts'
+  import type { CardProps } from '#/components/types.ts'
+  import type { EntryCategoryProps } from '#lib/types.ts'
 
   const actions = [
     {

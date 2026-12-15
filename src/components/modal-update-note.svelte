@@ -1,14 +1,14 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { AlertDialog } from 'bits-ui'
-  import Input from '@/components/input.svelte'
-  import Modal from '@/components/modal.svelte'
-  import Select from '@/components/select.svelte'
-  import Textarea from '@/components/textarea.svelte'
-  import { categoryLabel } from '$lib/category.svelte'
-  import ColorPicker from '@/components/color-picker.svelte'
-  import { NOTE_CONTENT_MAX_CHARS, NOTE_DEFAULT_COLOR, NOTE_TITLE_MAX_CHARS } from '$lib/consts'
-  import type { ModalUpdateNoteProps } from '@/components/types'
+  import Input from '#/components/input.svelte'
+  import Modal from '#/components/modal.svelte'
+  import Select from '#/components/select.svelte'
+  import Textarea from '#/components/textarea.svelte'
+  import { categoryLabel } from '#lib/category.svelte.ts'
+  import ColorPicker from '#/components/color-picker.svelte'
+  import { NOTE_CONTENT_MAX_CHARS, NOTE_DEFAULT_COLOR, NOTE_TITLE_MAX_CHARS } from '#lib/consts.ts'
+  import type { ModalUpdateNoteProps } from '#/components/types.ts'
 
   let { open = $bindable(false), entry = null, onupdate, categories }: ModalUpdateNoteProps = $props()
 

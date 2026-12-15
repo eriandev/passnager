@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { useAuth } from '$lib/auth.svelte'
-  import { useNavigation } from '$lib/navigation.svelte'
-  import CheckError from '@/components/check-error.svelte'
-  import Loading from '@/components/loading.svelte'
+  import { useAuth } from '#lib/auth.svelte.ts'
+  import { useNavigation } from '#lib/navigation.svelte.ts'
+  import CheckError from '#/components/check-error.svelte'
+  import Loading from '#/components/loading.svelte'
 
   const auth = useAuth()
   const navigate = useNavigation()

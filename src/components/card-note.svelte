@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import { NOTE_DEFAULT_COLOR } from '$lib/consts'
-  import { categoryLabel } from '$lib/category.svelte'
-  import CardAction from '@/components/card-action.svelte'
-  import type { CardNoteProps } from '@/components/types'
+  import Icon from '#/components/icon.svelte'
+  import { NOTE_DEFAULT_COLOR } from '#lib/consts.ts'
+  import { categoryLabel } from '#lib/category.svelte.ts'
+  import CardAction from '#/components/card-action.svelte'
+  import type { CardNoteProps } from '#/components/types.ts'
 
   const actions = [
     {

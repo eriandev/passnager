@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core'
-import { errorToMessage } from '$lib/utils/error'
-import type { AppInfo, AppRuntimeInfo, AppTargetInfo } from '$lib/types'
+import { errorToMessage } from '#lib/utils/error.ts'
+import type { AppInfo, AppRuntimeInfo, AppTargetInfo } from '#lib/types.ts'
 
 let name = $state('')
 let version = $state('')

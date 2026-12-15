@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Motion } from 'svelte-motion'
-  import Icon from '@/components/icon.svelte'
+  import Icon from '#/components/icon.svelte'
 </script>
 
 <Motion let:motion initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>

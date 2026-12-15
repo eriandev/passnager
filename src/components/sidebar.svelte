@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import Logo from '@/components/logo.svelte'
-  import type { SidebarProps } from '@/components/types'
+  import Icon from '#/components/icon.svelte'
+  import Logo from '#/components/logo.svelte'
+  import type { SidebarProps } from '#/components/types.ts'
 
   type NavPath = (typeof navItems)[number]['path']
 

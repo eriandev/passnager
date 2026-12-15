@@ -1,6 +1,6 @@
 <script lang="ts">
   import { AlertDialog, Separator } from 'bits-ui'
-  import type { ModalProps } from '@/components/types'
+  import type { ModalProps } from '#/components/types.ts'
 
   let { open = $bindable(false), title, description, children }: ModalProps = $props()
 </script>

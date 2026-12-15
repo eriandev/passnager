@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { InputProps } from '@/components/types'
+  import type { InputProps } from '#/components/types.ts'
 
   let {
     id,

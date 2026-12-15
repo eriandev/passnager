@@ -1,8 +1,8 @@
 import { invoke } from '@tauri-apps/api/core'
-import { useCategories } from '$lib/category.svelte'
-import { usePasswords } from '$lib/password.svelte'
-import { useNotes } from '$lib/note.svelte'
-import type { VaultStatus } from '$lib/types'
+import { useCategories } from '#lib/category.svelte.ts'
+import { usePasswords } from '#lib/password.svelte.ts'
+import { useNotes } from '#lib/note.svelte.ts'
+import type { VaultStatus } from '#lib/types.ts'
 
 let initialized = false
 let isUnlocked = $state(false)

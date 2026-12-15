@@ -1,15 +1,15 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
-  import { useAuth } from '$lib/auth.svelte'
-  import Icon from '@/components/icon.svelte'
-  import Input from '@/components/input.svelte'
-  import Alert from '@/components/alert.svelte'
-  import Button from '@/components/button.svelte'
-  import { useCategories } from '$lib/category.svelte'
-  import CategoryCard from '@/components/card-category.svelte'
-  import ModalAddCate from '@/components/modal-add-cate.svelte'
-  import ModalUpdateCate from '@/components/modal-update-cate.svelte'
-  import type { EntryCategoryProps } from '$lib/types'
+  import { useAuth } from '#lib/auth.svelte.ts'
+  import Icon from '#/components/icon.svelte'
+  import Input from '#/components/input.svelte'
+  import Alert from '#/components/alert.svelte'
+  import Button from '#/components/button.svelte'
+  import { useCategories } from '#lib/category.svelte.ts'
+  import CategoryCard from '#/components/card-category.svelte'
+  import ModalAddCate from '#/components/modal-add-cate.svelte'
+  import ModalUpdateCate from '#/components/modal-update-cate.svelte'
+  import type { EntryCategoryProps } from '#lib/types.ts'
 
   const auth = useAuth()
   const categories = useCategories()

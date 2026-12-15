@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ColorPickerProps } from '@/components/types'
+  import type { ColorPickerProps } from '#/components/types.ts'
 
   let { id, value = $bindable() }: ColorPickerProps = $props()
 </script>

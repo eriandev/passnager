@@ -1,10 +1,10 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { AlertDialog } from 'bits-ui'
-  import Modal from '@/components/modal.svelte'
-  import { PASSWORD_MIN_CHARS } from '$lib/consts'
-  import SecretInput from '@/components/input-secret.svelte'
-  import type { ModalUpdateMasterPasswordProps } from '@/components/types'
+  import Modal from '#/components/modal.svelte'
+  import { PASSWORD_MIN_CHARS } from '#lib/consts.ts'
+  import SecretInput from '#/components/input-secret.svelte'
+  import type { ModalUpdateMasterPasswordProps } from '#/components/types.ts'
 
   let { open = $bindable(false), onchange }: ModalUpdateMasterPasswordProps = $props()
 

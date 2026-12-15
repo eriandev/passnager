@@ -1,11 +1,16 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { AlertDialog } from 'bits-ui'
-  import Input from '@/components/input.svelte'
-  import Modal from '@/components/modal.svelte'
-  import ColorPicker from '@/components/color-picker.svelte'
-  import { CATEGORY_DEFAULT_COLOR, CATEGORY_ICON_MAX_CHARS, CATEGORY_NAME_MAX_CHARS, CATEGORY_ICONS } from '$lib/consts'
-  import type { ModalAddCategoryProps } from '@/components/types'
+  import Input from '#/components/input.svelte'
+  import Modal from '#/components/modal.svelte'
+  import ColorPicker from '#/components/color-picker.svelte'
+  import {
+    CATEGORY_DEFAULT_COLOR,
+    CATEGORY_ICON_MAX_CHARS,
+    CATEGORY_NAME_MAX_CHARS,
+    CATEGORY_ICONS,
+  } from '#lib/consts.ts'
+  import type { ModalAddCategoryProps } from '#/components/types.ts'
 
   let { open = $bindable(false), onadd }: ModalAddCategoryProps = $props()
 

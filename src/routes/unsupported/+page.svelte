@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { useAuth } from '$lib/auth.svelte'
-  import Icon from '@/components/icon.svelte'
-  import { useNavigation } from '$lib/navigation.svelte'
-  import Loading from '@/components/loading.svelte'
-  import type { VaultStatus } from '$lib/types'
+  import { useAuth } from '#lib/auth.svelte.ts'
+  import Icon from '#/components/icon.svelte'
+  import { useNavigation } from '#lib/navigation.svelte.ts'
+  import Loading from '#/components/loading.svelte'
+  import type { VaultStatus } from '#lib/types.ts'
 
   const auth = useAuth()
   const navigate = useNavigation()

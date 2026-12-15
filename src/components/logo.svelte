@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import type { LogoProps } from '@/components/types'
+  import Icon from '#/components/icon.svelte'
+  import type { LogoProps } from '#/components/types.ts'
 
   let { name, version, fullTag = false, size = 48, orientation = 'horizontal' }: LogoProps = $props()
   const versionLabel = $derived(fullTag ? `v${version} Zero-Knowledge` : `v${version}`)

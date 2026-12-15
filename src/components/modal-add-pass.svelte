@@ -1,12 +1,12 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
   import { AlertDialog } from 'bits-ui'
-  import Input from '@/components/input.svelte'
-  import Modal from '@/components/modal.svelte'
-  import Select from '@/components/select.svelte'
-  import { categoryLabel } from '$lib/category.svelte'
-  import { URL_MAX_CHARS, USERNAME_MAX_CHARS } from '$lib/consts'
-  import type { ModalAddPasswordProps } from '@/components/types'
+  import Input from '#/components/input.svelte'
+  import Modal from '#/components/modal.svelte'
+  import Select from '#/components/select.svelte'
+  import { categoryLabel } from '#lib/category.svelte.ts'
+  import { URL_MAX_CHARS, USERNAME_MAX_CHARS } from '#lib/consts.ts'
+  import type { ModalAddPasswordProps } from '#/components/types.ts'
 
   let { open = $bindable(false), onadd, categories }: ModalAddPasswordProps = $props()
 

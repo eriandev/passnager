@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Select } from 'bits-ui'
-  import Icon from '@/components/icon.svelte'
-  import type { SelectProps } from '@/components/types'
+  import Icon from '#/components/icon.svelte'
+  import type { SelectProps } from '#/components/types.ts'
 
   const { id, placeholder, items = [], value = null, icon, onValueChange }: SelectProps = $props()
 

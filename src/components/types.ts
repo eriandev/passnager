@@ -9,7 +9,7 @@ import type {
   EntryNoteProps,
   EntryPasswordData,
   EntryPasswordProps,
-} from '$lib/types'
+} from '#lib/types.ts'
 
 export interface AlertProps {
   open: boolean

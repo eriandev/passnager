@@ -1,11 +1,11 @@
 <script lang="ts">
   import { toast } from 'svelte-sonner'
-  import { useAuth } from '$lib/auth.svelte'
-  import Logo from '@/components/logo.svelte'
-  import Button from '@/components/button.svelte'
-  import { useAppInfo } from '$lib/app-info.svelte'
-  import { useNavigation } from '$lib/navigation.svelte'
-  import SecretInput from '@/components/input-secret.svelte'
+  import { useAuth } from '#lib/auth.svelte.ts'
+  import Logo from '#/components/logo.svelte'
+  import Button from '#/components/button.svelte'
+  import { useAppInfo } from '#lib/app-info.svelte.ts'
+  import { useNavigation } from '#lib/navigation.svelte.ts'
+  import SecretInput from '#/components/input-secret.svelte'
 
   const auth = useAuth()
   const appInfo = useAppInfo()

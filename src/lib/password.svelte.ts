@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core'
-import type { EntryPasswordData, EntryPasswordProps } from '$lib/types'
+import type { EntryPasswordData, EntryPasswordProps } from '#lib/types.ts'
 
 let loading = $state(true)
 let list = $state<EntryPasswordProps[]>([])

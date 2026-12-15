@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core'
-import type { EntryCategoryData, EntryCategoryProps } from '$lib/types'
+import type { EntryCategoryData, EntryCategoryProps } from '#lib/types.ts'
 
 let loading = $state(true)
 let list = $state<EntryCategoryProps[]>([])

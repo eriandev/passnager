@@ -1,6 +1,6 @@
 <script lang="ts">
   import { AlertDialog } from 'bits-ui'
-  import type { AlertProps } from '@/components/types'
+  import type { AlertProps } from '#/components/types.ts'
 
   let { open = $bindable(false), title, description, actions }: AlertProps = $props()
 </script>

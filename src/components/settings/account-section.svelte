@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { useAuth } from '$lib/auth.svelte'
-  import Icon from '@/components/icon.svelte'
-  import Button from '@/components/button.svelte'
-  import { useAppInfo } from '$lib/app-info.svelte'
-  import ModalUpdateMaster from '@/components/modal-update-master.svelte'
+  import { useAuth } from '#lib/auth.svelte.ts'
+  import Icon from '#/components/icon.svelte'
+  import Button from '#/components/button.svelte'
+  import { useAppInfo } from '#lib/app-info.svelte.ts'
+  import ModalUpdateMaster from '#/components/modal-update-master.svelte'
 
   const auth = useAuth()
   const info = useAppInfo()

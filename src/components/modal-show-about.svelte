@@ -1,8 +1,8 @@
 <script lang="ts">
   import { AlertDialog } from 'bits-ui'
-  import Logo from '@/components/logo.svelte'
-  import Modal from '@/components/modal.svelte'
-  import { useAppInfo } from '$lib/app-info.svelte'
+  import Logo from '#/components/logo.svelte'
+  import Modal from '#/components/modal.svelte'
+  import { useAppInfo } from '#lib/app-info.svelte.ts'
 
   const appInfo = useAppInfo()
 

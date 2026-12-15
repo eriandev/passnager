@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import Button from '@/components/button.svelte'
+  import Icon from '#/components/icon.svelte'
+  import Button from '#/components/button.svelte'
 
   let { message, onretry }: { message: string; onretry: () => void } = $props()
 </script>

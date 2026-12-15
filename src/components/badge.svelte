@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { BadgeProps } from '@/components/types'
+  import type { BadgeProps } from '#/components/types.ts'
 
   const { label, shape = 'square', variant = 'default' }: BadgeProps = $props()
 

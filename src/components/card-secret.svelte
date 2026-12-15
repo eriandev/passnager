@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { charToHex } from '$lib/utils/color'
-  import CardAction from '@/components/card-action.svelte'
-  import type { CardSecretProps } from '@/components/types'
+  import { charToHex } from '#lib/utils/color.ts'
+  import CardAction from '#/components/card-action.svelte'
+  import type { CardSecretProps } from '#/components/types.ts'
 
   const { entry, onupdate, ondelete, oncopysecret, oncopyusername }: CardSecretProps = $props()
   const initial = $derived(getInitial(entry.url))

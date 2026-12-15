@@ -1,6 +1,6 @@
 <script lang="ts">
-  import AboutSection from '@/components/settings/about-section.svelte'
-  import AccountSection from '@/components/settings/account-section.svelte'
+  import AboutSection from '#/components/settings/about-section.svelte'
+  import AccountSection from '#/components/settings/account-section.svelte'
 </script>
 
 <div class="mx-auto grid max-w-4xl gap-y-8">

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import type { CardAction } from '@/components/types'
+  import Icon from '#/components/icon.svelte'
+  import type { CardAction } from '#/components/types.ts'
 
   const { title, icon, style = 'default', action }: CardAction = $props()
   const styles = {

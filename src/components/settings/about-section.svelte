@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '@/components/icon.svelte'
-  import Badge from '@/components/badge.svelte'
-  import { useAppInfo } from '$lib/app-info.svelte'
+  import Icon from '#/components/icon.svelte'
+  import Badge from '#/components/badge.svelte'
+  import { useAppInfo } from '#lib/app-info.svelte.ts'
 
   const info = useAppInfo()
   const cryptoKdf = $derived(info.runtime?.crypto.kdf ?? 'Argon2id')
