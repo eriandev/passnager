@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Tauri-2.11-FFC131?logo=tauri&logoColor=white" alt="Tauri 2" />
-  <img src="https://img.shields.io/badge/Svelte-5.57-FF3E00?logo=svelte&logoColor=white" alt="Svelte" />
+  <img src="https://img.shields.io/badge/Tauri-2.13-FFC131?logo=tauri&logoColor=white" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Svelte-5.61-FF3E00?logo=svelte&logoColor=white" alt="Svelte" />
   <img src="https://img.shields.io/badge/Rust-1.98-000000?logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" />
 </p>
