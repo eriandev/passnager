@@ -2,6 +2,7 @@
   import { toast } from 'svelte-sonner'
   import { useAuth } from '#lib/auth.svelte.ts'
   import Icon from '#/components/icon.svelte'
+  import Badge from '#/components/badge.svelte'
   import Input from '#/components/input.svelte'
   import Alert from '#/components/alert.svelte'
   import Button from '#/components/button.svelte'
@@ -22,12 +23,18 @@
   let showDeleteAlert = $state(false)
   let updatingEntry = $state<EntryCategoryProps | null>(null)
 
+  const listLength = $derived(categories.list.length)
   const searchTerm = $derived(query.trim().toLocaleLowerCase())
   const filtered = $derived(
     searchTerm
       ? categories.list.filter((entry) => entry.name.toLocaleLowerCase().includes(searchTerm))
       : categories.list,
   )
+  const feedbackMessage = $derived.by(() => {
+    if (categories.loading) return 'Loading...'
+    if (categories.list.length === 0) return 'No notes saved yet. Add one!'
+    if (filtered.length === 0) return 'No results found'
+  })
 
   $effect(() => {
     if (auth.isUnlocked) {
@@ -77,7 +84,13 @@
 
 <div class="mx-auto grid h-full max-w-7xl grid-rows-[repeat(2,fit-content(100%))_minmax(0,1fr)] gap-y-6">
   <header class="flex items-center justify-between">
-    <h1 class="text-4xl font-bold text-neutral-20">Categories</h1>
+    <div class="flex items-center gap-x-3">
+      <h1 class="text-4xl font-bold text-neutral-20">Categories</h1>
+      {#if categories.list.length > 0}
+        {@const label = categories.list.length + ' item' + (listLength > 1 ? 's' : '')}
+        <Badge variant="primary" shape="round" {label} />
+      {/if}
+    </div>
   </header>
 
   <section class="flex items-center gap-3">
@@ -86,18 +99,11 @@
     </div>
   </section>
 
-  <section class="relative h-full min-h-0 w-full overflow-y-auto">
-    {#if categories.loading}
-      <div class="grid h-full place-content-center text-neutral-30">Loading...</div>
-    {:else if categories.list.length === 0}
-      <div class="grid h-full place-content-center text-center text-neutral-30">
-        <p>No categories yet.</p>
-        <p>Create one to organize your passwords!</p>
-      </div>
-    {:else if filtered.length === 0}
-      <div class="grid h-full place-content-center text-neutral-30">No results found</div>
+  <section class={['relative mb-5 w-full flex-1', { 'grid place-items-center': Boolean(feedbackMessage) }]}>
+    {#if feedbackMessage}
+      <div class="grid h-full place-content-center text-neutral-30">{feedbackMessage}</div>
     {:else}
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-y-2">
         {#each filtered as entry (entry.id)}
           <CategoryCard {entry} onupdate={openUpdate} ondelete={confirmDelete} />
         {/each}
@@ -105,7 +111,7 @@
     {/if}
   </section>
 
-  <footer class="sticky right-0 bottom-0 left-0 mx-auto w-full">
+  <footer class="sticky bottom-2 z-30 mx-auto w-full">
     <Button onclick={openAdd} class="flex gap-x-2">
       <Icon name="add" size={20} />
       Add category
