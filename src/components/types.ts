@@ -1,7 +1,7 @@
 import type { Snippet } from 'svelte'
 import type { ButtonRootProps } from 'bits-ui'
 import type { IconName } from 'virtual:usesvelte/inline-svg'
-import type { HTMLInputAttributes, HTMLTextareaAttributes, SVGAttributes } from 'svelte/elements'
+import type { HTMLAnchorAttributes, HTMLInputAttributes, HTMLTextareaAttributes, SVGAttributes } from 'svelte/elements'
 import type {
   EntryCategoryData,
   EntryCategoryProps,
@@ -53,6 +53,9 @@ export interface CardNoteProps extends CardProps<EntryNoteProps> {
 export interface ColorPickerProps {
   id?: string
   value?: string
+}
+export type ExternalLinkProps = Omit<HTMLAnchorAttributes, 'href' | 'rel' | 'target'> & {
+  to: string
 }
 export interface IconProps extends SVGAttributes<SVGSVGElement> {
   name: IconName
