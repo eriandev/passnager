@@ -5,6 +5,7 @@
   import { useNotes } from '#lib/note.svelte.ts'
   import Icon from '#/components/icon.svelte'
   import Alert from '#/components/alert.svelte'
+  import Badge from '#/components/badge.svelte'
   import Button from '#/components/button.svelte'
   import Select from '#/components/select.svelte'
   import CardNote from '#/components/card-note.svelte'
@@ -27,6 +28,7 @@
   let filterCategory = $state<string | null>(null)
   let updatingEntry = $state<EntryNoteProps | null>(null)
 
+  const listLength = $derived(notes.list.length)
   const searchTerm = $derived(query.trim().toLocaleLowerCase())
   const categoryItems = $derived([
     { label: 'All categories', value: '' },
@@ -104,7 +106,13 @@
 
 <div class="relative mx-auto flex min-h-full max-w-7xl flex-col gap-y-6">
   <header class="flex items-center justify-between">
-    <h1 class="text-4xl font-bold text-neutral-20">Notes</h1>
+    <div class="flex items-center gap-x-3">
+      <h1 class="text-4xl font-bold text-neutral-20">Notes</h1>
+      {#if notes.list.length > 0}
+        {@const label = notes.list.length + ' item' + (listLength > 1 ? 's' : '')}
+        <Badge variant="primary" shape="round" {label} />
+      {/if}
+    </div>
   </header>
 
   <section class="flex items-center gap-3">
