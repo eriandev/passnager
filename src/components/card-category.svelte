@@ -22,7 +22,7 @@
 
 <article class="flex items-center gap-x-4 rounded-xl bg-neutral-100 p-4 transition-colors hover:bg-neutral-95">
   <section
-    class="flex size-12 items-center justify-center rounded-xl text-xl"
+    class="flex size-10 items-center justify-center rounded-xl text-lg"
     style="background-color: {entry.color || CATEGORY_DEFAULT_COLOR}40"
   >
     {entry.icon ?? ''}
