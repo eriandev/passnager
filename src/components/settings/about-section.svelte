@@ -1,9 +1,10 @@
 <script lang="ts">
   import Icon from '#/components/icon.svelte'
   import Badge from '#/components/badge.svelte'
-  import { useAppInfo } from '#lib/app-info.svelte.ts'
+  import type { AboutSectionProps } from '#/components/settings/types.ts'
 
-  const info = useAppInfo()
+  const { info }: AboutSectionProps = $props()
+
   const cryptoKdf = $derived(info.runtime?.crypto.kdf ?? 'Argon2id')
   const cryptoProvider = $derived(info.runtime?.crypto.provider ?? 'RustCrypto')
   const targetPointerWidth = $derived(info.target?.pointerWidth ? `(${info.target.pointerWidth}-bit)` : '')

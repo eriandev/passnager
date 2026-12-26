@@ -1,12 +1,10 @@
 <script lang="ts">
-  import { useAuth } from '#lib/auth.svelte.ts'
   import Icon from '#/components/icon.svelte'
   import Button from '#/components/button.svelte'
-  import { useAppInfo } from '#lib/app-info.svelte.ts'
   import ModalUpdateMaster from '#/components/modal-update-master.svelte'
+  import type { AccountSectionProps } from '#/components/settings/types.ts'
 
-  const auth = useAuth()
-  const info = useAppInfo()
+  const { auth, info }: AccountSectionProps = $props()
   let showUpdateMaster = $state(false)
 </script>
 
