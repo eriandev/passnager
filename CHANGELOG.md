@@ -1,5 +1,42 @@
 # Changelog
 
+## [0.5.0](https://github.com/eriandev/passnager/compare/v0.4.0...v0.5.0) (2026-12-27)
+
+### ✨ Features
+
+- **link:** add `external-link` component ([5e0768f](https://github.com/eriandev/passnager/commit/5e0768ffebc8f9ee24efc47eefd441fb99777ccb))
+- **notes:** use search input and unify empty state ([ad11155](https://github.com/eriandev/passnager/commit/ad11155fa860a474c7662c48032ee689e1129bba))
+- **settings:** add changelog link ([a30d23f](https://github.com/eriandev/passnager/commit/a30d23f3d734fb0cbe08c8df265a018ae263e66f))
+- **ui:** add `input-search` component ([1ad7ac6](https://github.com/eriandev/passnager/commit/1ad7ac63929985214327b7d8f63009db0074dca2))
+- **ui:** add item counter to the notes page ([b0f2a03](https://github.com/eriandev/passnager/commit/b0f2a03a3753181a8cf22a68a0e9cfbcff2aa7e6))
+- **ui:** update `card-action` & `card-password` styles ([279f262](https://github.com/eriandev/passnager/commit/279f262e9610fb127ed1d478be1b8ab6f5e8b378))
+- **ui:** update `card-category` styles ([bb1ee4c](https://github.com/eriandev/passnager/commit/bb1ee4c25c927d9e7a4095814820fb53b07fff2b))
+- **ui:** update `input`, `input-secret` & select styles ([93beef5](https://github.com/eriandev/passnager/commit/93beef5315919c0eff5ad1059d2f86e2369dc13e))
+- **ui:** update categories page style ([b6bdaad](https://github.com/eriandev/passnager/commit/b6bdaad3fefdd2da28456a9ecc914da7e170eb82))
+- **ui:** update passwords page style ([e30077e](https://github.com/eriandev/passnager/commit/e30077eb1687ba9396ab615fed13a972014be340))
+
+### 🐛 Bug Fixes
+
+- **ui:** pass `CardAction` style prop ([a3bdd1f](https://github.com/eriandev/passnager/commit/a3bdd1f5c375f8a1b99fab50e62c3f2a2d5444c7))
+- **ui:** update disabled button style ([6880e0d](https://github.com/eriandev/passnager/commit/6880e0d0986e9e098eb070c4b3672e9e345fd70a))
+
+### 🚜 Code Refactoring
+
+- **imports:** use node subpath imports ([1567c02](https://github.com/eriandev/passnager/commit/1567c0254f9608abf815bff4fdeb065baaaf37a6))
+- rename `password-input` to `input-secret` ([1bc0ebe](https://github.com/eriandev/passnager/commit/1bc0ebe703ead79ccd54a72d8c324d1d826c5253))
+- **settings:** pass `auth` & `info` data from settings page ([65d4af3](https://github.com/eriandev/passnager/commit/65d4af3fd9693101057fb0a3b256cd1c7a6018b3))
+
+### 🎨 Styles
+
+- correct the prettier config ([cfed79a](https://github.com/eriandev/passnager/commit/cfed79af9cbc2f8e3766db6b08094174f1d6582f))
+
+### Miscellaneous Tasks
+
+- **ci:** bump node to 24.24.0 ([90ccc14](https://github.com/eriandev/passnager/commit/90ccc145f70a3873cfa5e022f0e0f5d7a6a02bdc))
+- **deps:** update dependencies ([d1f6db9](https://github.com/eriandev/passnager/commit/d1f6db9f88233c8084a99b04df5df85bf5ef72d3))
+- **kit:** migrate to SvelteKit 3 ([d9cfba6](https://github.com/eriandev/passnager/commit/d9cfba6f85194d4f575cb1d94eba971588cdf46d))
+- **pnpm:** enforce dependency trust and security policies ([7417d00](https://github.com/eriandev/passnager/commit/7417d00064df51cb608c43ffbf8af7173bce364f))
+
 ## [0.4.0](https://github.com/eriandev/passnager/compare/v0.3.3...v0.4.0) (2026-11-10)
 
 ### ✨ Features
