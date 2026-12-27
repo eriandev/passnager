@@ -1,6 +1,7 @@
 <script lang="ts">
   import Icon from '#/components/icon.svelte'
   import Badge from '#/components/badge.svelte'
+  import ExternalLink from '#/components/external-link.svelte'
   import type { AboutSectionProps } from '#/components/settings/types.ts'
 
   const { info }: AboutSectionProps = $props()
@@ -33,5 +34,17 @@
       <span class="block size-2 rounded-full bg-primary-30"></span>
       <span>Up to date</span>
     </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <ExternalLink
+      to="https://github.com/eriandev/passnager/releases"
+      class="flex flex-col gap-1 rounded-lg bg-neutral-120 p-3 text-left transition-colors hover:bg-neutral-110"
+    >
+      <span class="flex items-center gap-x-1 font-semibold text-neutral-10">
+        Changelog <Icon name="open-in-new" size={14} class="text-neutral-40" />
+      </span>
+      <span class="text-xs text-neutral-30">What's new in v{info.version}</span>
+    </ExternalLink>
   </div>
 </section>
